@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Browser Profiles and data
+thepress_bot/browser_profiles/
+thepress_bot/user_data_ai/
+thepress_bot/user_data_human/
+thepress_bot/user_data_scraper/
+thepress_bot/user_data_images/
+
+# Environment variables
+.env
+thepress_bot/.env
+
+# Local state
+thepress_bot/state.json
+thepress_bot/session.json
+
+# Temporary images
+thepress_bot/static/temp_image.jpg
+thepress_bot/static/uploads/*
+!thepress_bot/static/uploads/.gitkeep
+
+# IDE files
+.vscode/
+thepress_bot/.vscode/

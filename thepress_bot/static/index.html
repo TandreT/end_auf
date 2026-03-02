@@ -1,0 +1,383 @@
+﻿﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThePressUSA Bot - Enterprise Control Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-robot"></i>
+                <h2>ThePress Bot</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-tab="dashboard"><i class="fa-solid fa-chart-line"></i> <span>Գլխավոր էջ</span></li>
+                <li data-tab="queue"><i class="fa-solid fa-list-check"></i> <span>Ստուգման հերթ</span></li>
+                <li data-tab="analytics"><i class="fa-solid fa-chart-pie"></i> <span>Վերլուծություն</span></li>
+                <li data-tab="prompts"><i class="fa-solid fa-wand-magic-sparkles"></i> <span>AI Պրոմպտներ</span></li>
+                <li data-tab="settings"><i class="fa-solid fa-gear"></i> <span>Կարգավորումներ</span></li>
+                <li data-tab="topics"><i class="fa-solid fa-list"></i> <span>Թեմաներ</span></li>
+                <li data-tab="logs"><i class="fa-solid fa-terminal"></i> <span>Մատյաններ</span></li>
+            </ul>
+            <div class="sidebar-footer">
+                <span class="version-label">v2.5.0 Professional</span>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="glass-panel top-bar">
+                <div class="bot-status-indicator">
+                    <span class="pulse-dot stopped" id="status-dot"></span>
+                    <span id="status-text">Բոտը կանգնեցված է</span>
+                </div>
+                <div class="header-actions">
+                    <button id="toggle-bot-btn" class="btn btn-primary btn-sm"><i class="fa-solid fa-play"></i> Սկսել բոտը</button>
+                </div>
+            </header>
+
+            <div class="views-container">
+                <!-- Dashboard -->
+                <section id="dashboard" class="view active">
+                    <h1 class="page-title">Գլխավոր էջ</h1>
+                    
+                    <div class="dashboard-grid">
+                        <div class="glass-panel main-control-card">
+                            <div class="main-control-icon"><i class="fa-solid fa-microchip"></i></div>
+                            <h3>Արագ Մեկնարկի Ուղեցույց</h3>
+                            <p>Ընթացիկ վիճակ՝ <strong id="dash-status">Կանգնեցված</strong></p>
+                            <button id="toggle-bot-btn-main" class="btn btn-primary">Սկսել բոտը</button>
+                        </div>
+
+                        <!-- Guide Card -->
+                        <div class="glass-panel guide-card" style="grid-column: 1 / -1; margin-top: 10px;">
+                            <div class="guide-header">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <h3>Արագ Մեկնարկի Ուղեցույց</h3>
+                            </div>
+                            <div class="guide-steps">
+                                <div class="step">
+                                    <div class="step-num">1</div>
+                                    <p>Գնացեք <strong>Settings</strong> եւ մուտքագրեք WordPress-ի տվյալները, օգտագործելով <code>Application Password</code>:</p>
+                                </div>
+                                <div class="step">
+                                    <div class="step-num">2</div>
+                                    <p>Ընտրեք <strong>AI Engine</strong> (ChatGPT կամ Gemini) եւ նշեք հրապարակման ինտերվալը:</p>
+                                </div>
+                                <div class="step">
+                                    <div class="step-num">3</div>
+                                    <p>Գնացեք <strong>Topics</strong> եւ ավելացրեք նվազագույնը 2 թեմա (Topic)՝ համապատասխան WordPress ID-ներով:</p>
+                                </div>
+                                <div class="step">
+                                    <div class="step-num">4</div>
+                                    <p>Սեղմեք <strong>Սկսել բոտը</strong>: Հոդվածները կհայտնվեն <strong>Review Queue</strong> բակնում:</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel info-card" style="--icon-hue: 210;">
+                            <div class="info-card-icon"><i class="fa-solid fa-globe"></i></div>
+                            <div class="info-card-text">
+                                <h4>WordPress Site</h4>
+                                <p id="dash-wp-url">Loading...</p>
+                            </div>
+                        </div>
+                        <div class="glass-panel info-card" style="--icon-hue: 150;">
+                            <div class="info-card-icon"><i class="fa-solid fa-brain"></i></div>
+                            <div class="info-card-text">
+                                <h4>Active AI Engine</h4>
+                                <p id="dash-ai-tool">Loading...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Queue -->
+                <section id="queue" class="view">
+                    <h1 class="page-title">Ստուգման հերթ</h1>
+                    <p class="subtitle" style="margin-bottom: 20px; color: var(--text-muted);">Այստեղ կարող եք ստուգել, խմբագրել եւ ռնջել AI-ի կողմից ստեղծված հոդվածները նախքան հրապարակելը:</p>
+                                        <div class="queue-toolbar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; background: rgba(255,255,255,0.03); padding: 12px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                        <div class="queue-selection-info">
+                            <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: #bbb; font-weight: 500; font-size: 0.95rem;">
+                                <input type="checkbox" id="select-all-queue" style="transform: scale(1.3); accent-color: var(--primary); cursor: pointer;" onchange="window.toggleAllQueue(this)">
+                                <span id="selection-count">0 էնտրված</span>
+                            </label>
+                        </div>
+                        <div class="queue-actions" style="display: flex; gap: 12px;">
+                            <button id="delete-էնտրված-btn" class="btn" style="display: none; background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 8px 16px; font-size: 0.85rem; transition: all 0.2s;" onclick="window.deleteSelected()">   
+                                <i class="fa-solid fa-trash-can"></i> Ջնջել էնտրվածները
+                            </button>
+                            <button id="clear-queue-btn" class="btn btn-outline" style="border-color: rgba(255,255,255,0.1); color: #888; padding: 8px 16px; font-size: 0.85rem;" onclick="window.clearQueue()">
+                                <i class="fa-solid fa-broom"></i> Մաքրել ամբողջը
+                            </button>
+                        </div>
+                    </div>
+                    <div id="queue-list" class="queue-list"></div>
+                </section>
+
+                <!-- Analytics -->
+                <section id="analytics" class="view">
+                    <h1 class="page-title">Վերլուծություն</h1>
+                    <div class="analytics-grid" id="analytics-content" style="display: flex; gap: 20px; flex-wrap: wrap;"></div>
+                </section>
+
+                <!-- AI Prompts -->
+                <section id="prompts" class="view">
+                    <h1 class="page-title">AI Պրոմպտներ</h1>
+                    <div class="glass-panel form-card">
+                        <div class="guide-header" style="background: rgba(59,130,246,0.1); padding: 15px; border-radius: 12px; margin-bottom: 25px; border: 1px solid var(--primary);">
+                            <i class="fa-solid fa-triangle-exclamation" style="color: var(--primary);"></i>
+                            <div style="flex:1;">
+                                <h3 style="font-size: 1rem; color: var(--text-main); margin-bottom: 5px;">Պրոմպտների Կանոններ</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.4;">Պարտադիր օգտագործեք այս թեգերը, որպեսզի բոտը ճիշտ հասկանա AI-ի պատասխանը:<br>
+                                    <code>TITLE: [Վերնագիր]</code><br>
+                                    <code>BODY: [Տեքստ]</code><br>
+                                    <code>SEO_DESC: [SEO Նկարագրություն]</code>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 1. Article Body -->
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-file-lines"></i> 1. Հոդվածի Վերաշարադրում (Article Body)</label>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px;">
+                                <strong>Փոփոխական:</strong> Օգտագործեք <code>{original_body}</code> որպեսզի տեղադրեք սկզբնական տեքստը:
+                            </p>
+                            <textarea id="prompt_article" rows="8" style="font-family: monospace; font-size: 0.85rem;" placeholder="•Ђ«¶ЎЇќ Rewrite the following article in a professional journalistic style. Use {original_body} as source. Start the output with BODY: tag."></textarea>
+                        </div>
+
+                        <hr class="divider">
+
+                        <!-- 2. Headline Generation -->
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-heading"></i> 2. Վերնագրի Ստեղծում (Headline Generation)</label>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px;">
+                                <strong>Փոփոխական:</strong> Օգտագործեք <code>{original_title}</code> որպեսզի տեղադրեք սկզբնական Վերնագիրը:
+                            </p>
+                            <textarea id="prompt_title" rows="4" style="font-family: monospace; font-size: 0.85rem;" placeholder="•Ђ«¶ЎЇќ Create a click-worthy headline for this article. Start with TITLE: tag."></textarea>
+                        </div>
+
+                        <hr class="divider">
+
+                        <!-- 3. SEO Description -->
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-search"></i> 3. SEO Նկարագրություն (Meta Description)</label>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px;">
+                                <strong>Կանոն:</strong> Պատասխանը պետք է սկսվի <code>SEO_DESC:</code> թեգով:
+                            </p>
+                            <textarea id="prompt_seo" rows="4" style="font-family: monospace; font-size: 0.85rem;" placeholder="•Ђ«¶ЎЇќ Summarize the article in one punchy sentence for search engines. Start with SEO_DESC: tag."></textarea>
+                        </div>
+
+                        <hr class="divider">
+
+                        <!-- 4. Fact Check -->
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-shield-check"></i> 4. Փաստերի Ստուգում (Fact Checking Logic)</label>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px;">
+                                <strong>Փոփոխական:</strong> Օգտագործեք <code>{original_body}</code> որպեսզի տեղադրեք սկզբնական տեքստը:
+                            </p>
+                            <textarea id="prompt_fact_check" rows="6" style="font-family: monospace; font-size: 0.85rem;" placeholder="•Ђ«¶ЎЇќ Compare the rewritten version against the original article and fix any factual errors. Return ONLY the corrected body text."></textarea>
+                        </div>
+
+                        <button id="save-prompts-btn" class="btn btn-primary" style="width:100%; margin-top: 20px;"><i class="fa-solid fa-microchip"></i> Պահպանել պրոմպտները</button>
+                    </div>
+                </section>
+
+                <!-- Settings -->
+                <section id="settings" class="view">
+                    <h1 class="page-title">Կարգավորումներ</h1>
+                    <div class="glass-panel form-card">
+                        <form id="settings-form">
+                            <h3><i class="fa-brands fa-wordpress"></i> WordPress Settings</h3>
+                            <p class="form-section-description">Ավելացրեք առնվազն <strong>2 թեմա</strong>: Նշեք WordPress-ի Category ID-ն և համապատասխան Google News-ի թեգը (օր.՝ <code>WORLD</code>, <code>POLITICS</code>, <code>TECHNOLOGY</code>):</p>
+                            
+                            <div class="form-group">
+                                <label>Website URL</label>
+                                <input type="url" id="wp_url" placeholder="https://example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" id="wp_username" placeholder="admin">
+                            </div>
+                            <div class="form-group">
+                                <label>App Password</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="wp_app_password" placeholder="xxxx xxxx xxxx xxxx">
+                                    <button type="button" class="password-toggle" onclick="togglePasswordVisibility('wp_app_password')"><i class="fa-solid fa-eye"></i></button>
+                                </div>
+                            </div>
+
+                            <hr class="divider">
+                            
+                            <h3><i class="fa-solid fa-robot"></i> AI & Bot Logic</h3>
+                            
+                            <div class="form-group">
+                                <label>AI Engine</label>
+                                <div class="select-wrapper">
+                                    <select id="ai_tool">
+                                        <option value="chatgpt">ChatGPT (OpenAI)</option>
+                                        <option value="gemini">Gemini (Google)</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down select-arrow"></i>
+                                </div>
+                            </div>
+
+                            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                                <div class="form-group">
+                                    <label><i class="fa-solid fa-clock"></i> Interval (Hours)</label>
+                                    <input type="number" id="run_interval_hours" min="0" max="23" placeholder="1">
+                                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Քանի ժամը մեկ հրապարակել նոր հոդված:</p>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fa-solid fa-stopwatch"></i> Interval (Minutes)</label>
+                                    <input type="number" id="run_interval_minutes" min="0" max="59" placeholder="0">
+                                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Լրացուցիչ րոպեներ:</p>
+                                </div>
+                            </div>
+
+                            <div class="form-group row" style="margin-top: 10px; padding: 15px; background: rgba(255,255,255,0.03); border-radius: 12px;">
+                                <div>
+                                    <label style="color: var(--text-main); font-weight: 600;">Auto-Publish to WP</label>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">Ավտոմատ կերպով հրապարակել հոդվածները WordPress-ում:</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="auto_publish">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+
+                            <hr class="divider">
+                            
+                            <h3><i class="fa-solid fa-sliders"></i> Advanced Settings</h3>
+                            
+                            <div class="form-group">
+                                <label>Similarity Threshold (0.1 - 1.0)</label>
+                                <input type="number" id="similarity_threshold" step="0.1" min="0.1" max="1.0">
+                                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Նմանատիպ վերնագրերի բացահայտման շեմ (0.1 - 1.0):</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Min Article Length</label>
+                                <input type="number" id="min_article_len" placeholder="1000">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Image Crop Percentage (%)</label>
+                                <input type="number" id="image_crop_pct" min="0" max="20" placeholder="5">
+                                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Նկարի եզրերից կտրվող տոկոսը (ջրային նշանները հեռացնելու համար):</p>
+                            </div>
+
+                            <button type="submit" class="btn btn-success" style="width:100%; margin-top: 20px;">
+                                <i class="fa-solid fa-floppy-disk"></i> Պահպանել կարգավորումները
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Topics -->
+                <section id="topics" class="view">
+                    <h1 class="page-title">Թեմաներ</h1>
+                    <div class="glass-panel topics-card">
+                        <div class="guide-header" style="margin-bottom: 10px;">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <h3 style="font-size: 1rem;">Աղբյուրներ եւ Թեմաներ</h3>
+                        </div>
+                        <p class="form-section-description">Ավելացրեք առնվազն <strong>2 թեմա</strong>: Նշեք WordPress-ի Category ID-ն եւ համապատասխան Google News-ի թեգը (օր.՝ <code>WORLD</code>, <code>POLITICS</code>, <code>TECHNOLOGY</code>):</p>
+                        
+                        <div id="topics-list" class="topics-list"></div>
+                        
+                        <div class="topics-actions" style="margin-top: 24px;">
+                            <button id="add-topic-btn" class="btn btn-outline"><i class="fa-solid fa-plus"></i> Ավելացնել թեմա</button>
+                            <button id="save-topics-btn" class="btn btn-success"><i class="fa-solid fa-floppy-disk"></i> Պահպանել թեմաները</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Logs -->
+                <section id="logs" class="view">
+                    <h1 class="page-title">Մատյաններ</h1>
+                    <div class="glass-panel terminal-card">
+                        <div class="terminal-header">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                            <div class="terminal-title">bot-process --main</div>
+                        </div>
+                        <div id="log-output" class="terminal-body"></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>Edit Article</h2>
+                <button class="close-modal" onclick="closeEditModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-article-id">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="edit-title" style="width:100%">
+                </div>
+                <div class="form-group">
+                    <label>Body Content (HTML)</label>
+                    <textarea id="edit-body" rows="15" style="width:100%; font-family:serif; line-height:1.6;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>SEO Description</label>
+                    <input type="text" id="edit-seo" style="width:100%">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeEditModal()">Cancel</button>
+                <button class="btn btn-success" onclick="saveEdit()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .modal { display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.8); backdrop-filter:blur(5px); }
+        .modal-content { position:relative; margin:5% auto; width:80%; max-width:900px; padding:30px; border:1px solid rgba(255,255,255,0.1); }
+        .modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+        .close-modal { background:none; border:none; color:#fff; font-size:2rem; cursor:pointer; }
+        .queue-item-image { width:100%; height:200px; object-fit:cover; border-bottom:1px solid rgba(255,255,255,0.05); }
+    </style>
+
+    <script>
+        function closeEditModal() { document.getElementById('edit-modal').style.display = 'none'; }
+        function openEditModal() { document.getElementById('edit-modal').style.display = 'block'; }
+    </script>
+
+    <script>
+        function togglePasswordVisibility(id) {
+            const input = document.getElementById(id);
+            const btn = input.nextElementSibling.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.className = 'fa-solid fa-eye-slash';
+            } else {
+                input.type = 'password';
+                btn.className = 'fa-solid fa-eye';
+            }
+        }
+    </script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
