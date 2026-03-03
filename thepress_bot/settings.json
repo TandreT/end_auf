@@ -14,7 +14,7 @@
   },
   "bot": {
     "run_interval_hours": 0,
-    "run_interval_minutes": 20,
+    "run_interval_minutes": 10,
     "auto_publish": true
   },
   "topics": [

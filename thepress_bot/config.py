@@ -44,6 +44,7 @@ class Config:
         ai = data.get("ai", {})
         self.AI_TOOL = ai.get("tool", "chatgpt")
         self.GEMINI_API_KEY = ai.get("gemini_api_key", "")
+        self.HF_TOKEN = ai.get("hf_token", "")
         
         self.TOPICS = data.get("topics", [])
         

@@ -43,7 +43,11 @@
                 username: document.getElementById("wp_username").value,
                 app_password: document.getElementById("wp_app_password").value
             },
-            ai: { tool: document.getElementById("ai_tool").value },
+            ai: { 
+                tool: document.getElementById("ai_tool").value,
+                gemini_api_key: document.getElementById("gemini_api_key") ? document.getElementById("gemini_api_key").value : "",
+                hf_token: document.getElementById("hf_token") ? document.getElementById("hf_token").value : ""
+            },
             advanced: {
                 similarity_threshold: parseFloat(document.getElementById("similarity_threshold").value),
                 min_article_len: parseInt(document.getElementById("min_article_len").value),
@@ -79,6 +83,8 @@
         }
         if (s.ai) {
             document.getElementById("ai_tool").value = s.ai.tool || "chatgpt";
+            if (document.getElementById("gemini_api_key")) document.getElementById("gemini_api_key").value = s.ai.gemini_api_key || "";
+            if (document.getElementById("hf_token")) document.getElementById("hf_token").value = s.ai.hf_token || "";
             const dashAi = document.getElementById("dash-ai-tool");
             if(dashAi) dashAi.innerText = s.ai.tool.toUpperCase();
         }

@@ -4,11 +4,6 @@ import httpx
 from PIL import Image, ImageChops
 from bs4 import BeautifulSoup
 from config import config, UPLOADS_DIR
-from dotenv import load_dotenv
-
-# Load .env variables
-load_dotenv()
-HF_TOKEN = os.getenv("HF_TOKEN")
 
 if not os.path.exists(UPLOADS_DIR):
     os.makedirs(UPLOADS_DIR)
