@@ -13,6 +13,7 @@ from ai_rewriter import rewrite_article, fact_check
 from image_handler import get_image
 from publisher import publish_article
 from utils import log
+from api_assistant import check_article_quality, generate_seo_metadata
 
 async def publish_oldest_from_queue(state: State):
     """Finds the oldest pending article in the queue and publishes it."""
@@ -83,6 +84,12 @@ async def run_cycle():
                         log.info(f"Skipping duplicate title: {article['title']}")
                         continue
 
+                    # Phase 3: Smart Filtering with Gemini API
+                    log.info(f"Checking article quality with API: {article['title']}")
+                    if not check_article_quality(article["body"]):
+                        log.info(f"Article rejected by API filter: {article['title']}")
+                        continue
+
                     # AI Phase
                     log.info(f"Sending to AI for rewriting: {article['title']}")
                     rewritten = await rewrite_article(article["title"], article["body"])
@@ -96,6 +103,14 @@ async def run_cycle():
                         checked_body = await fact_check(article["body"], rewritten["new_body"])
                         if checked_body and len(checked_body) > 400:
                             rewritten["new_body"] = checked_body
+
+                    # Phase 3: Fast SEO & Tags generation with Gemini API
+                    log.info("Generating SEO metadata with API...")
+                    seo_data = generate_seo_metadata(rewritten["new_body"], rewritten["new_title"])
+                    rewritten["seo_desc"] = seo_data.get("seo_description", rewritten.get("seo_desc", ""))
+                    rewritten["tags"] = seo_data.get("tags", rewritten.get("tags", []))
+                    
+                    # Update category if API suggests a better one and it exists (optional enhancement, skipping for safety)
 
                     # Image Phase
                     image_path = await get_image(article.get("featured_image"), rewritten["new_title"])

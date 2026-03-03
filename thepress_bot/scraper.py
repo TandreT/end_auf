@@ -22,16 +22,39 @@ GOOGLE_NEWS_TOPIC_IDS = {
     "ENTERTAINMENT": "CAAqJggKIiBDQkFTRWdvSUwyMHZNREpxYW5RU0FtVnVHZ0pWVXlnQVAB",
 }
 
+import random
+from playwright_stealth import stealth_async
+
+USER_AGENTS = [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+]
+
+VIEWPORTS = [
+    {"width": 1920, "height": 1080},
+    {"width": 1366, "height": 768},
+    {"width": 1536, "height": 864}
+]
+
 async def _create_browser(pw: Any) -> BrowserContext:
-    """Enterprise-grade persistent context for scraper."""
-    return await pw.chromium.launch_persistent_context(
+    """Enterprise-grade stealth persistent context for scraper."""
+    ua = random.choice(USER_AGENTS)
+    vp = random.choice(VIEWPORTS)
+    
+    context = await pw.chromium.launch_persistent_context(
         SCRAPER_PROFILES_DIR,
         headless=config.HEADLESS_MODE,
-        args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
-        user_agent=config.USER_AGENT,
-        viewport={"width": 1366, "height": 768},
+        args=[
+            "--disable-blink-features=AutomationControlled", 
+            "--no-sandbox",
+            f"--window-size={vp['width']},{vp['height']}"
+        ],
+        user_agent=ua,
+        viewport=vp,
         ignore_default_args=["--enable-automation"]
     )
+    return context
 
 async def handle_popups(page: Page) -> None:
     try:
@@ -89,10 +112,21 @@ async def handle_popups(page: Page) -> None:
         await asyncio.sleep(1)
     except: pass
 
+import trafilatura
+
 async def _extract_article(page: Page) -> Optional[Dict[str, Any]]:
     try:
         title = await page.title()
         print(f"[DEBUG] Page Title: {title}")
+        url = page.url
+        html = await page.content()
+
+        # Phase 2: Trafilatura Extraction (Removes Ads, Menus, Popups automatically)
+        downloaded = trafilatura.extract(html, include_comments=False, include_tables=True, no_fallback=False)
+        
+        if not downloaded or len(downloaded) < config.MIN_ARTICLE_LEN:
+            print(f"[DEBUG] Trafilatura failed or content too short for {url}")
+            return None
         
         # Try to find featured image from meta tags first
         featured_image = None
@@ -107,52 +141,14 @@ async def _extract_article(page: Page) -> Optional[Dict[str, Any]]:
                         break
             except: continue
 
-        # Try multiple selectors for body text
-        body_html = ""
-        selectors = [
-            "article", ".article-body", "main", ".story-body", ".post-content", 
-            ".article__content", ".entry-content", ".article-text", ".post-body",
-            "#article-body", "#article-content", ".caas-body"
-        ]
-        for sel in selectors:
-            el = await page.query_selector(sel)
-            if el:
-                html = await el.inner_html()
-                if len(html) > 600: 
-                    body_html = html
-                    print(f"[DEBUG] Found content via selector: {sel} ({len(html)} chars)")
-                    break
-        
-        if not body_html: 
-            # Extreme fallback: try to find the largest div with text
-            body_html = await page.evaluate('''() => {
-                let largestDiv = null;
-                let maxLen = 0;
-                document.querySelectorAll('div, section').forEach(el => {
-                    const len = el.innerText.length;
-                    if (len > maxLen) {
-                        maxLen = len;
-                        largestDiv = el;
-                    }
-                });
-                return largestDiv ? largestDiv.innerHTML : document.body.innerHTML;
+        # Fallback for image
+        if not featured_image:
+            featured_image = await page.evaluate('''() => {
+                const imgs = Array.from(document.querySelectorAll('img'));
+                const largeImgs = imgs.filter(img => img.naturalWidth > 400 && img.naturalHeight > 300);
+                return largeImgs.length > 0 ? largeImgs[0].src : null;
             }''')
-            print(f"[DEBUG] Using fallback body extraction ({len(body_html)} chars).")
-        
-        soup = BeautifulSoup(body_html, "html.parser")
-        imgs: List[str] = []
-        for img in soup.find_all("img"):
-            src = img.get("src") or img.get("data-src")
-            if isinstance(src, str) and src.startswith("http") and "spacer" not in src.lower():
-                marker = f"[[IMG_{len(imgs) + 1}]]"
-                imgs.append(src)
-                new_tag = soup.new_tag("p")
-                new_tag.string = marker
-                img.replace_with(new_tag)
 
-        clean_body = clean_text(str(soup))
-        print(f"[DEBUG] Clean Body Length: {len(clean_body)}")
-        
         # --- Content-based Paywall/Subscription Detection ---
         paywall_keywords = [
             "subscribe to continue reading", "please log in to read", "create an account to read",
@@ -160,21 +156,17 @@ async def _extract_article(page: Page) -> Optional[Dict[str, Any]]:
             "log in or register to continue", "read the rest of this story with a free account"
         ]
         
-        body_lower = clean_body.lower()
+        body_lower = downloaded.lower()
         for kw in paywall_keywords:
             if kw in body_lower:
                 print(f"[DEBUG] Article rejected due to Paywall/Subscription text: '{kw}'")
                 return None
-                
-        if len(clean_body) < config.MIN_ARTICLE_LEN: 
-            print(f"[DEBUG] Article too short ({len(clean_body)} < {config.MIN_ARTICLE_LEN})")
-            return None
 
         return {
             "title": title.strip(),
-            "body": clean_body,
-            "featured_image": featured_image if featured_image else (imgs[0] if imgs else None),
-            "source_url": page.url
+            "body": downloaded,
+            "featured_image": featured_image,
+            "source_url": url
         }
     except Exception as e:
         print(f"[DEBUG] Extraction error: {e}")
@@ -280,6 +272,8 @@ async def scrape_specific_article(url: str, state: State) -> Optional[Dict[str, 
             
             await page.route("**/*", block_unwanted)
             # -------------------------
+            
+            await stealth_async(page)
 
             await page.goto(url, wait_until="domcontentloaded", timeout=45000)
             await asyncio.sleep(2)

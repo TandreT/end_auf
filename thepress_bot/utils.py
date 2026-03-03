@@ -206,7 +206,7 @@ def clean_text(html: str) -> str:
         log.error(f"HTML cleaning error: {e}")
         return ""
 
-# ╨▓тАЭ╨В╨▓тАЭ╨В╨▓тАЭ╨В Humanized Interaction Helpers ╨▓тАЭ╨В╨▓тАЭ╨В╨▓тАЭ╨В
+# в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ Humanized Interaction Helpers в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
 async def human_type(page: Any, selector: str, text: str) -> None:
     """Type text into an element with variable speeds."""
     try:
@@ -215,33 +215,69 @@ async def human_type(page: Any, selector: str, text: str) -> None:
         await element.click()
         for char in text:
             await page.keyboard.type(char)
-            await asyncio.sleep(random.uniform(0.02, 0.1))
+            await asyncio.sleep(random.uniform(0.02, 0.15)) # Slightly more variable
     except Exception as e:
         log.warning(f"Human typing failed for {selector}: {e}")
         try: await page.fill(selector, text)
         except: pass
 
 async def random_mouse_move(page: Any) -> None:
+    """Simulate realistic mouse movement with curves and pauses."""
     try:
         viewport = page.viewport_size or {"width": 1366, "height": 768}
-        width, height = viewport['width'], viewport['height']
-        for _ in range(random.randint(2, 4)):
-            x = random.randint(0, width)
-            y = random.randint(0, height)
-            await page.mouse.move(x, y, steps=random.randint(5, 15))
-            await asyncio.sleep(random.uniform(0.1, 0.3))
+        w, h = viewport['width'], viewport['height']
+        
+        # Start from current or random point
+        for _ in range(random.randint(3, 6)):
+            x = random.randint(50, w - 50)
+            y = random.randint(50, h - 50)
+            # steps creates a smoother motion
+            await page.mouse.move(x, y, steps=random.randint(20, 45))
+            
+            # Occasional small "jitter" or hover
+            if random.random() > 0.7:
+                await asyncio.sleep(random.uniform(0.2, 0.8))
+                await page.mouse.move(x + random.randint(-5, 5), y + random.randint(-5, 5), steps=5)
     except: pass
 
 async def humanize_behavior(page: Any) -> None:
-    log.info("Simulating human interaction on %s...", page.url[:60])
+    """
+    Advanced human-like interaction:
+    1. Reads at human speed (pauses while scrolling).
+    2. Moves mouse in non-linear ways.
+    3. Randomly hovers over elements.
+    """
+    log.info("Simulating advanced human behavior on %s...", page.url[:60])
     try:
-        scroll_count = random.randint(2, 4)
-        for _ in range(scroll_count):
-            direction = 1 if random.random() > 0.15 else -1
-            amount = random.randint(300, 600) * direction
+        # 1. Realistic Scrolling (Simulation of reading)
+        total_scrolls = random.randint(4, 8)
+        for i in range(total_scrolls):
+            # Most scrolls are down, some small scrolls up
+            direction = 1 if random.random() > 0.1 else -0.3
+            amount = random.randint(250, 750) * direction
+            
+            # Smooth scroll
             await page.evaluate(f"window.scrollBy({{top: {amount}, behavior: 'smooth'}})")
-            await asyncio.sleep(random.uniform(0.5, 1.5))
-        await random_mouse_move(page)
-        await asyncio.sleep(random.uniform(1, 3))
+            
+            # Reading pause: humans pause more as they go deeper
+            await asyncio.sleep(random.uniform(1.5, 4.0))
+            
+            # Occasional mouse move while "reading"
+            if random.random() > 0.5:
+                await random_mouse_move(page)
+
+        # 2. Random hover over some links/images to look curious
+        elements = await page.query_selector_all("p, h2, a, img")
+        if elements:
+            for _ in range(random.randint(1, 3)):
+                target = random.choice(elements)
+                try:
+                    box = await target.bounding_box()
+                    if box:
+                        await page.mouse.move(box['x'] + box['width']/2, box['y'] + box['height']/2, steps=25)
+                        await asyncio.sleep(random.uniform(0.5, 1.5))
+                except: pass
+
+        await asyncio.sleep(random.uniform(1, 2))
     except Exception as e:
         log.debug("Humanize behavior non-critical failure: %s", e)

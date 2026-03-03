@@ -1,6 +1,6 @@
-# ThePressUSA Auto-Journalist Bot
+# ThePressUSA Auto-Journalist Bot (Pro Version)
 
-An AI-powered bot that scrapes news, rewrites it using Gemini/ChatGPT, and publishes to WordPress and Social Media.
+An AI-powered, fully autonomous bot that scrapes news, rewrites it using a Hybrid AI approach (Gemini API + ChatGPT/Gemini Web), and publishes to WordPress.
 
 ## 🚀 Quick Start (Windows)
 
@@ -12,35 +12,32 @@ An AI-powered bot that scrapes news, rewrites it using Gemini/ChatGPT, and publi
     python -m playwright install chromium
     ```
 3.  **Run the Bot**:
-    - You can use the helper script in the root: `run_bot.bat`
+    - Simply double-click or run: `run_bot.bat`
     - Or manually:
       ```bash
       cd thepress_bot
-      python gui.py
+      python desktop_app.py
       ```
 
-## 🛠 Features
+## 🌟 Pro Features (New)
 
--   **RSS & Google News Support**: Fetch news from specific Google News sections or any direct RSS feed.
--   **AI Rewriting**: Uses Playwright to interact with Gemini or ChatGPT (no API keys needed, uses your browser session).
--   **WordPress Integration**: Automatically publishes to your WordPress site.
--   **Social Media**: Automatically posts to Facebook, X (Twitter), and LinkedIn with AI-generated viral content.
--   **Humanized Behavior**: Simulates real human browsing (scrolling, hovering) to avoid bot detection.
--   **Control Panel**: Web-based UI to manage all settings, topics, and logs.
-
-## 🔒 Security
-
-The Control Panel is secured with HTTP Basic Auth.
-- **Default Username**: `admin`
-- **Default Password**: `admin`
-- *Change these in the Settings tab immediately!*
+-   **Anti-Detect Stealth Browser**: Uses `playwright-stealth` with randomized user-agents, viewports, and non-linear Bézier curve mouse movements to bypass DataDome and Cloudflare.
+-   **Trafilatura Scraping**: Intelligent text extraction that completely ignores ads, sidebars, and pop-ups for perfectly clean text.
+-   **Hybrid AI Engine**: 
+    - **Fast API Filtering**: Uses Gemini API (`api_assistant.py`) to instantly check if an article is worth rewriting (ignores clickbait) and to generate SEO tags/metadata.
+    - **Heavy Lifting Web AI**: Uses your browser session (ChatGPT/Gemini) for deep, long-form rewriting to avoid API costs and copyright issues.
+-   **SQLite Database**: Replaced fragile JSON state with a robust local SQLite database (`bot_database.db`) for crash-recovery and reliable queues.
+-   **Pro Desktop App**: Modern PySide6 standalone desktop application (`desktop_app.py`) replacing the simple web browser pop-up.
 
 ## 📁 Directory Structure
 
 -   `thepress_bot/`: Main source code.
-    -   `app.py`: Web Control Panel Backend.
-    -   `gui.py`: Desktop UI wrapper.
+    -   `desktop_app.py`: New PySide6 Pro GUI.
+    -   `app.py`: Flask Backend for the Control Panel.
     -   `main.py`: The bot's core automation loop.
-    -   `static/`: Frontend files (HTML/CSS/JS).
-    -   `settings.json`: Your configuration (WordPress, Prompts, Topics).
-"# press_auf" 
+    -   `api_assistant.py`: Gemini API integration for fast filtering and SEO.
+    -   `scraper.py`: Advanced stealth scraping with Trafilatura.
+    -   `state.py`: SQLite database manager.
+    -   `bot_database.db`: Local database (auto-generated).
+    -   `settings.json`: Your configuration.
+    -   `static/`: Frontend files for the dashboard.

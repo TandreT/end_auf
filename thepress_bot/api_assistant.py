@@ -1,0 +1,90 @@
+import os
+import google.generativeai as genai
+from config import config
+from utils import log
+
+# Configure Gemini API
+# Assuming we will add GEMINI_API_KEY to config and settings.json
+try:
+    if config.GEMINI_API_KEY:
+        genai.configure(api_key=config.GEMINI_API_KEY)
+except AttributeError:
+    log.warning("GEMINI_API_KEY not found in config. API filtering will be disabled.")
+
+def check_article_quality(text: str) -> bool:
+    """
+    Phase 3: Smart Filtering.
+    Uses Gemini API to determine if the scraped text is a full article or just junk/clickbait.
+    Returns True if it's a good article, False otherwise.
+    """
+    try:
+        if not hasattr(config, 'GEMINI_API_KEY') or not config.GEMINI_API_KEY:
+            # If no API key, default to True so we don't break the flow
+            return True
+
+        model = genai.GenerativeModel('gemini-2.5-flash')
+        prompt = f"""
+        Read the following text scraped from a news website. 
+        Determine if this is a complete, real news article OR if it is just a collection of headlines, 
+        cookie warnings, a short summary, or advertisement junk.
+        
+        Answer ONLY 'YES' if it is a good, complete article.
+        Answer ONLY 'NO' if it is junk or too short/incomplete.
+        
+        TEXT:
+        {text[:2000]} # Only send first 2000 chars to save tokens/time
+        """
+        
+        response = model.generate_content(prompt)
+        answer = response.text.strip().upper()
+        
+        if 'YES' in answer:
+            return True
+        else:
+            log.info("Article rejected by Gemini API (Poor quality/Junk)")
+            return False
+            
+    except Exception as e:
+        log.error(f"Gemini API Filtering Error: {e}")
+        return True # Default to True on error to not lose data
+
+def generate_seo_metadata(text: str, title: str) -> dict:
+    """
+    Phase 3: Metadata generation.
+    Generates SEO description, tags, and category using Gemini API quickly.
+    """
+    try:
+        if not hasattr(config, 'GEMINI_API_KEY') or not config.GEMINI_API_KEY:
+            return {"seo_description": "", "tags": [], "category": "News"}
+
+        model = genai.GenerativeModel('gemini-2.5-flash')
+        prompt = f"""
+        Analyze this news article titled "{title}".
+        Generate the following in JSON format:
+        1. "seo_description": A short, catchy 160-character SEO meta description.
+        2. "tags": A list of 3-5 relevant WordPress tags (as strings).
+        3. "category": The single most appropriate category (e.g., Politics, Technology, Business, Sports, Health, Entertainment, World News).
+
+        Return ONLY valid JSON.
+        
+        TEXT:
+        {text[:3000]}
+        """
+        
+        response = model.generate_content(prompt)
+        # Parse the JSON response
+        import json
+        import re
+        
+        raw_text = response.text
+        # Clean up in case Gemini wraps in ```json ... ```
+        raw_text = re.sub(r'```json
+|
+```|```', '', raw_text).strip()
+        
+        data = json.loads(raw_text)
+        return data
+        
+    except Exception as e:
+        log.error(f"Gemini API SEO Generation Error: {e}")
+        return {"seo_description": "", "tags": [], "category": "News"}

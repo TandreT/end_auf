@@ -142,17 +142,18 @@ def update_queue():
     data = request.json
     article_id = data.get("id")
     state = State()
-    queue = state.get_queue()
     
-    for article in queue:
-        if article.get("id") == str(article_id):
-            article["title"] = data.get("title", article["title"])
-            article["body"] = data.get("body", article["body"])
-            article["seo_desc"] = data.get("seo_desc", article["seo_desc"])
-            state._save()
-            return jsonify({"status": "success"})
-            
-    return jsonify({"error": "Article not found"}), 404
+    try:
+        with state.conn:
+            state.conn.execute('''
+                UPDATE article_queue 
+                SET title = ?, body = ?, seo_desc = ?
+                WHERE id = ?
+            ''', (data.get("title"), data.get("body"), data.get("seo_desc"), article_id))
+        return jsonify({"status": "success"})
+    except Exception as e:
+        log.error(f"Error updating queue item: {e}")
+        return jsonify({"error": "Failed to update"}), 500
 
 @app.route('/api/queue/publish', methods=['POST'])
 def publish_from_queue():
