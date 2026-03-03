@@ -90,32 +90,43 @@ async def run_cycle():
                         log.info(f"Article rejected by API filter: {article['title']}")
                         continue
 
-                    # AI Phase
-                    log.info(f"Sending to AI for rewriting: {article['title']}")
-                    rewritten = await rewrite_article(article["title"], article["body"])
+                    # --- ASYNC PARALLEL PROCESSING (Text & Image) ---
+                    log.info(f"Starting parallel processing (AI Rewrite + Image Cleaning) for: {article['title']}")
                     
-                    if not rewritten or not rewritten.get("new_body") or len(rewritten.get("new_body", "")) < 400:
+                    async def process_text():
+                        """Handles AI rewriting, fact checking, and SEO generation."""
+                        rew_result = await rewrite_article(article["title"], article["body"])
+                        if not rew_result or not rew_result.get("new_body") or len(rew_result.get("new_body", "")) < 400:
+                            return None
+                            
+                        # Fact Check
+                        if config.PROMPT_FACT_CHECK:
+                            checked_body = await fact_check(article["body"], rew_result["new_body"])
+                            if checked_body and len(checked_body) > 400:
+                                rew_result["new_body"] = checked_body
+                                
+                        # SEO Generation
+                        seo_data = generate_seo_metadata(rew_result["new_body"], rew_result["new_title"])
+                        rew_result["seo_desc"] = seo_data.get("seo_description", rew_result.get("seo_desc", ""))
+                        rew_result["tags"] = seo_data.get("tags", rew_result.get("tags", []))
+                        return rew_result
+                        
+                    async def process_img():
+                        """Handles image downloading and FLUX AI cleaning."""
+                        return await get_image(article.get("featured_image"), article["title"])
+
+                    # Run both tasks concurrently to save time
+                    rewritten, image_path = await asyncio.gather(
+                        process_text(),
+                        process_img()
+                    )
+
+                    if not rewritten:
                         log.error(f"AI Rewriting failed or returned too little content for: {article['title']}")
                         continue
 
-                    # Fact Check Phase
-                    if config.PROMPT_FACT_CHECK:
-                        checked_body = await fact_check(article["body"], rewritten["new_body"])
-                        if checked_body and len(checked_body) > 400:
-                            rewritten["new_body"] = checked_body
-
-                    # Phase 3: Fast SEO & Tags generation with Gemini API
-                    log.info("Generating SEO metadata with API...")
-                    seo_data = generate_seo_metadata(rewritten["new_body"], rewritten["new_title"])
-                    rewritten["seo_desc"] = seo_data.get("seo_description", rewritten.get("seo_desc", ""))
-                    rewritten["tags"] = seo_data.get("tags", rewritten.get("tags", []))
-                    
-                    # Update category if API suggests a better one and it exists (optional enhancement, skipping for safety)
-
-                    # Image Phase
-                    image_path = await get_image(article.get("featured_image"), rewritten["new_title"])
                     if not image_path:
-                        log.warning(f"No image found for: {rewritten['new_title']}. Using default if available.")
+                        log.warning(f"No image found/cleaned for: {rewritten['new_title']}. Using default if available.")
 
                     article_data = {
                         "title": rewritten["new_title"],

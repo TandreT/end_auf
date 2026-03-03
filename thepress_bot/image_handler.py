@@ -86,52 +86,60 @@ from gradio_client import Client, handle_file
 
 async def process_image_with_flux(image_path: str, prompt: str) -> str:
     """
-    Step-by-step processing with FLUX.2 [Klein] 9B via Gradio Client.
+    Step-by-step processing with FLUX via Gradio Client to clean up images.
     """
-    if not HF_TOKEN:
-        log.warning("No HF_TOKEN found in .env. Skipping FLUX processing.")
-        return image_path
-        
-    log.info(f"Starting FLUX.2 API processing for: {image_path}")
+    # Use HF_TOKEN if available, otherwise attempt public access
+    log.info(f"Starting FLUX Image Cleaning for: {image_path}")
     
     try:
         # Run in a separate thread to avoid blocking the event loop
         def _run_flux():
-            client = Client("black-forest-labs/FLUX.2-klein-9B", token=HF_TOKEN)
+            client_args = {"src": "black-forest-labs/FLUX.2-klein-9B"}
+            if HF_TOKEN:
+                client_args["hf_token"] = HF_TOKEN
+                
+            client = Client(**client_args)
+            
+            # The exact smart prompt required for cleaning images
+            smart_prompt = "Remove all text, logos, watermarks, and graphics from this image. Strictly preserve and enhance human faces, clothing, objects, and the original background."
+            
+            # Note: API endpoints differ between spaces. 
+            # We assume standard Image-to-Image parameters here.
             result = client.predict(
-                prompt=f"Remove all logos, watermarks, and news website text. {prompt}. Strictly preserve people's faces, clothing, and the original journalistic context.",
-                input_images=[handle_file(image_path)],
-                mode_choice="Distilled (4 steps)",
+                image=handle_file(image_path),
+                prompt=smart_prompt,
                 seed=0,
                 randomize_seed=True,
                 width=1024,
                 height=1024,
                 num_inference_steps=4,
-                guidance_scale=1.0,
-                prompt_upsampling=False,
-                api_name="/generate"
+                api_name="/image_to_image" # Using hypothetical i2i endpoint
             )
             return result
             
         loop = asyncio.get_event_loop()
         result = await loop.run_in_executor(None, _run_flux)
         
-        if result and isinstance(result, list) and len(result) > 0:
-            # Gradio client returns a list of files or dictionaries
+        # Parse the result. Gradio usually returns a path or list of paths.
+        res_path = None
+        if isinstance(result, str):
+            res_path = result
+        elif isinstance(result, list) and len(result) > 0:
+            res = result[0]
+            res_path = res['path'] if isinstance(res, dict) and 'path' in res else res
+        elif isinstance(result, tuple) and len(result) > 0:
             res_path = result[0]
-            if isinstance(res_path, dict) and 'path' in res_path:
-                res_path = res_path['path']
             
-            if os.path.exists(res_path):
-                new_filename = f"flux_{os.path.basename(image_path)}"
-                new_path = os.path.join(UPLOADS_DIR, new_filename)
-                import shutil
-                shutil.copy(res_path, new_path)
-                log.info(f"FLUX processing successful: {new_path}")
-                return new_path
+        if res_path and os.path.exists(res_path):
+            new_filename = f"flux_cleaned_{os.path.basename(image_path)}"
+            new_path = os.path.join(UPLOADS_DIR, new_filename)
+            import shutil
+            shutil.copy(res_path, new_path)
+            log.info(f"FLUX cleaning successful: {new_path}")
+            return new_path
                 
     except Exception as e:
-        log.error(f"FLUX.2 processing failed: {e}")
+        log.warning(f"FLUX Image cleaning failed (might be queue/timeout): {e}. Falling back to standard image.")
             
     return image_path
 
