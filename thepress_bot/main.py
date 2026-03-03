@@ -90,6 +90,10 @@ async def run_cycle():
                         log.info(f"Article rejected by API filter: {article['title']}")
                         continue
 
+                    # Inform AI to keep images
+                    if "[[IMG_SRC:" in article["body"]:
+                        article["body"] += "\n\n[CRITICAL INSTRUCTION FOR AI: The text above contains image placeholders like [[IMG_SRC:https://...]]. You MUST preserve these exact placeholders in your rewritten text exactly where they belong contextually.]"
+
                     # --- ASYNC PARALLEL PROCESSING (Text & Image) ---
                     log.info(f"Starting parallel processing (AI Rewrite + Image Cleaning) for: {article['title']}")
                     
@@ -104,6 +108,16 @@ async def run_cycle():
                             checked_body = await fact_check(article["body"], rew_result["new_body"])
                             if checked_body and len(checked_body) > 400:
                                 rew_result["new_body"] = checked_body
+
+                        # Restore Inline Images
+                        import re
+                        def restore_images(text):
+                            return re.sub(
+                                r'\[\[IMG_SRC:(http[^\]]+)\]\]', 
+                                r'<img src="\1" style="max-width:100%; height:auto; border-radius:8px; margin: 15px 0;">', 
+                                text
+                            )
+                        rew_result["new_body"] = restore_images(rew_result["new_body"])
                                 
                         # SEO Generation
                         seo_data = generate_seo_metadata(rew_result["new_body"], rew_result["new_title"])

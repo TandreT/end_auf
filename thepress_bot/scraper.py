@@ -23,7 +23,7 @@ GOOGLE_NEWS_TOPIC_IDS = {
 }
 
 import random
-from playwright_stealth import stealth
+from playwright_stealth import Stealth
 
 USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
@@ -119,14 +119,6 @@ async def _extract_article(page: Page) -> Optional[Dict[str, Any]]:
         title = await page.title()
         print(f"[DEBUG] Page Title: {title}")
         url = page.url
-        html = await page.content()
-
-        # Phase 2: Trafilatura Extraction (Removes Ads, Menus, Popups automatically)
-        downloaded = trafilatura.extract(html, include_comments=False, include_tables=True, no_fallback=False)
-        
-        if not downloaded or len(downloaded) < config.MIN_ARTICLE_LEN:
-            print(f"[DEBUG] Trafilatura failed or content too short for {url}")
-            return None
         
         # Try to find featured image from meta tags first
         featured_image = None
@@ -141,13 +133,37 @@ async def _extract_article(page: Page) -> Optional[Dict[str, Any]]:
                         break
             except: continue
 
-        # Fallback for image
+        # Fallback for featured image
         if not featured_image:
             featured_image = await page.evaluate('''() => {
                 const imgs = Array.from(document.querySelectorAll('img'));
                 const largeImgs = imgs.filter(img => img.naturalWidth > 400 && img.naturalHeight > 300);
                 return largeImgs.length > 0 ? largeImgs[0].src : null;
             }''')
+
+        html = await page.content()
+
+        # PRE-PROCESS: Save inline images from Trafilatura by turning them into text markers
+        soup = BeautifulSoup(html, "html.parser")
+        for img in soup.find_all("img"):
+            src = img.get("src") or img.get("data-src")
+            if isinstance(src, str) and src.startswith("http"):
+                # Ignore very small or obvious UI icons
+                if any(x in src.lower() for x in ["icon", "logo", "avatar", "spacer", "pixel", "tracker"]):
+                    continue
+                # Replace the image with a paragraph text marker
+                new_tag = soup.new_tag("p")
+                new_tag.string = f"[[IMG_SRC:{src}]]"
+                img.replace_with(new_tag)
+                
+        processed_html = str(soup)
+
+        # Phase 2: Trafilatura Extraction (Removes Ads, Menus, Popups automatically)
+        downloaded = trafilatura.extract(processed_html, include_comments=False, include_tables=True, no_fallback=False)
+        
+        if not downloaded or len(downloaded) < config.MIN_ARTICLE_LEN:
+            print(f"[DEBUG] Trafilatura failed or content too short for {url}")
+            return None
 
         # --- Content-based Paywall/Subscription Detection ---
         paywall_keywords = [
@@ -273,7 +289,7 @@ async def scrape_specific_article(url: str, state: State) -> Optional[Dict[str, 
             await page.route("**/*", block_unwanted)
             # -------------------------
             
-            await stealth(page)
+            await Stealth().apply_stealth_async(page)
 
             await page.goto(url, wait_until="domcontentloaded", timeout=45000)
             await asyncio.sleep(2)

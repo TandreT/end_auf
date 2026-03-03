@@ -2,10 +2,12 @@
   "wordpress": {
     "url": "https://thepressusa.su",
     "username": "Andruw",
-    "app_password": "K45M lUv7 hYog 7Kiu Eg49 t5ld"
+    "app_password": ""
   },
   "ai": {
-    "tool": "chatgpt"
+    "tool": "chatgpt",
+    "gemini_api_key": "",
+    "hf_token": ""
   },
   "advanced": {
     "similarity_threshold": 0.7,

@@ -25,23 +25,28 @@ def check_article_quality(text: str) -> bool:
         model = genai.GenerativeModel('gemini-2.5-flash')
         prompt = f"""
         Read the following text scraped from a news website. 
-        Determine if this is a complete, real news article OR if it is just a collection of headlines, 
-        cookie warnings, a short summary, or advertisement junk.
+        Determine if this contains a real news article or story. 
+        News articles usually have a few paragraphs of text, quotes, or story details.
+        IGNORE cookie warnings, navigation menus, or subscribe popups at the top/bottom.
         
-        Answer ONLY 'YES' if it is a good, complete article.
-        Answer ONLY 'NO' if it is junk or too short/incomplete.
+        If it contains a real news story (even if it has some junk mixed in), answer ONLY 'YES'.
+        If it is purely an error page, a login wall, or completely empty, answer ONLY 'NO'.
         
         TEXT:
-        {text[:2000]} # Only send first 2000 chars to save tokens/time
+        {text[:2500]}
         """
         
         response = model.generate_content(prompt)
         answer = response.text.strip().upper()
         
-        if 'YES' in answer:
+        if 'YES' in answer or 'TRUE' in answer:
+            return True
+        elif len(text) > 1000:
+            # Fallback: if the text is decently long, assume it's an article despite Gemini's doubts
+            log.warning(f"API filter said NO, but text is {len(text)} chars long. Letting it pass.")
             return True
         else:
-            log.info("Article rejected by Gemini API (Poor quality/Junk)")
+            log.info(f"Article rejected by Gemini API. Response was: {answer}")
             return False
             
     except Exception as e:
@@ -78,9 +83,7 @@ def generate_seo_metadata(text: str, title: str) -> dict:
         
         raw_text = response.text
         # Clean up in case Gemini wraps in ```json ... ```
-        raw_text = re.sub(r'```json
-|
-```|```', '', raw_text).strip()
+        raw_text = re.sub(r'```json\n|\n```|```', '', raw_text).strip()
         
         data = json.loads(raw_text)
         return data
