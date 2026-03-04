@@ -212,14 +212,32 @@
     document.getElementById("toggle-bot-btn-main").onclick = toggleBot;
 
     // --- Queue ---
+    let _lastQueueDataStr = "";
+
     async function fetchQueue() {
         const data = await api("/api/queue");
         const list = document.getElementById("queue-list");
+        
         if (!data || data.length === 0) {
-            list.innerHTML = `<div style="text-align:center; padding:50px; color:#666;"><i class="fa-solid fa-inbox" style="font-size:3rem; margin-bottom:15px; opacity:0.3;"></i><p>Review Queue is currently empty.</p></div>`;
+            const emptyHtml = `<div style="text-align:center; padding:50px; color:#666;"><i class="fa-solid fa-inbox" style="font-size:3rem; margin-bottom:15px; opacity:0.3;"></i><p>Review Queue is currently empty.</p></div>`;
+            if (list.innerHTML !== emptyHtml) {
+                list.innerHTML = emptyHtml;
+                _lastQueueDataStr = "";
+            }
             return;
         }
         
+        // Smart anti-flicker check: only redraw if data changed
+        // We compare the raw data string to detect new items, deletions, or status changes
+        const currentDataStr = JSON.stringify(data);
+        if (_lastQueueDataStr === currentDataStr) {
+            return; // No changes, skip redrawing to prevent flickering!
+        }
+        _lastQueueDataStr = currentDataStr;
+        
+        // Save checked state before redrawing
+        const checkedIds = Array.from(document.querySelectorAll('.queue-checkbox:checked')).map(cb => cb.value);
+
         list.innerHTML = "";
         data.reverse().forEach(item => {
             if (!item.title) return;
@@ -240,15 +258,20 @@
             const imageTag = item.image_url ? `<img src="${item.image_url}" class="queue-item-image" alt="Article Image" style="width: 100%; height: 300px; object-fit: cover; border-bottom: 1px solid rgba(255,255,255,0.05); display: block;">` : '';
 
             const actionButtons = isPublished ?
-                `<a href="${item.published_url}" target="_blank" class="btn btn-success" style="flex:1; text-decoration:none; text-align:center; display:flex; align-items:center; justify-content:center;">
+                `<a href="${item.published_url || '#'}" target="_blank" class="btn btn-success" style="flex:1; text-decoration:none; text-align:center; display:flex; align-items:center; justify-content:center;">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i> &nbsp; View on Website
                 </a>` :
-                `<button class="btn btn-outline" style="flex:0.5;" onclick="window.editItem('${item.id}')">
+                `<a href="${item.source_url}" target="_blank" class="btn btn-outline" style="flex:0.3; text-decoration:none; text-align:center; display:flex; align-items:center; justify-content:center;" title="View Original Source">
+                    <i class="fa-solid fa-link"></i>
+                </a>
+                <button class="btn btn-outline" style="flex:0.7;" onclick="window.editItem('${item.id}')">
                     <i class="fa-solid fa-pen-to-square"></i> Edit
                 </button>
                 <button class="btn btn-success" style="flex:1;" onclick="window.publishItem('${item.id}')">
                     <i class="fa-solid fa-check"></i> Approve & Publish
                 </button>`;
+
+            const isChecked = checkedIds.includes(item.id.toString()) ? 'checked' : '';
 
             div.innerHTML = `
                 ${imageTag}
@@ -256,7 +279,7 @@
                     <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:20px;">
                         <div style="display:flex; gap:18px; align-items:flex-start; width: 100%;">
                             <div style="padding-top: 6px;">
-                                <input type="checkbox" class="queue-checkbox" value="${item.id}" style="transform:scale(1.4); cursor:pointer; accent-color: var(--primary);" onchange="window.updateSelection()">
+                                <input type="checkbox" class="queue-checkbox" value="${item.id}" ${isChecked} style="transform:scale(1.4); cursor:pointer; accent-color: var(--primary);" onchange="window.updateSelection()">
                             </div>
                             <div style="flex: 1;">
                                 <h2 id="title-${item.id}" style="margin:0; font-size:1.4rem; color:#fff; line-height:1.3; font-weight: 600;">${item.title}</h2>
@@ -286,11 +309,13 @@
             `;
             list.appendChild(div);
         });
+        window.updateSelection();
     }
 
     window.editItem = async (id) => {
         const queue = await api("/api/queue");
-        const item = queue.find(a => a.id === id);
+        // FIX: use == instead of === because id parameter is a string but a.id is a number
+        const item = queue.find(a => a.id == id);
         if (!item) return;
 
         document.getElementById("edit-article-id").value = id;

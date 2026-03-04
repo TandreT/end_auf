@@ -5,6 +5,7 @@ from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtCore import QUrl
 from app import app as flask_app
 
+
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -23,15 +24,18 @@ class MainWindow(QMainWindow):
     def run_flask(self):
         # Run Flask with werkzeug server in background
         import logging
-        log = logging.getLogger('werkzeug')
-        log.setLevel(logging.ERROR) # Suppress flask logs in console
-        flask_app.run(host='127.0.0.1', port=5000, debug=False, use_reloader=False)
+
+        log = logging.getLogger("werkzeug")
+        log.setLevel(logging.ERROR)  # Suppress flask logs in console
+        flask_app.run(host="127.0.0.1", port=5000, debug=False, use_reloader=False)
+
 
 def main():
     qt_app = QApplication(sys.argv)
     window = MainWindow()
     window.show()
     sys.exit(qt_app.exec())
+
 
 if __name__ == "__main__":
     main()

@@ -1,4 +1,3 @@
-import os
 import google.generativeai as genai
 from config import config
 from utils import log
@@ -11,6 +10,7 @@ try:
 except AttributeError:
     log.warning("GEMINI_API_KEY not found in config. API filtering will be disabled.")
 
+
 def check_article_quality(text: str) -> bool:
     """
     Phase 3: Smart Filtering.
@@ -18,11 +18,11 @@ def check_article_quality(text: str) -> bool:
     Returns True if it's a good article, False otherwise.
     """
     try:
-        if not hasattr(config, 'GEMINI_API_KEY') or not config.GEMINI_API_KEY:
+        if not hasattr(config, "GEMINI_API_KEY") or not config.GEMINI_API_KEY:
             # If no API key, default to True so we don't break the flow
             return True
 
-        model = genai.GenerativeModel('gemini-2.5-flash')
+        model = genai.GenerativeModel("gemini-2.5-flash")
         prompt = f"""
         Read the following text scraped from a news website. 
         Determine if this contains a real news article or story. 
@@ -35,23 +35,30 @@ def check_article_quality(text: str) -> bool:
         TEXT:
         {text[:2500]}
         """
-        
+
         response = model.generate_content(prompt)
         answer = response.text.strip().upper()
-        
-        if 'YES' in answer or 'TRUE' in answer:
+
+        if "YES" in answer or "TRUE" in answer:
             return True
         elif len(text) > 1000:
             # Fallback: if the text is decently long, assume it's an article despite Gemini's doubts
-            log.warning(f"API filter said NO, but text is {len(text)} chars long. Letting it pass.")
+            log.warning(
+                f"API filter said NO, but text is {len(text)} chars long. Letting it pass."
+            )
             return True
         else:
             log.info(f"Article rejected by Gemini API. Response was: {answer}")
             return False
-            
+
     except Exception as e:
         log.error(f"Gemini API Filtering Error: {e}")
-        return True # Default to True on error to not lose data
+        import time
+        if "429" in str(e):
+            log.warning("Rate limit reached. Sleeping for 15 seconds before continuing.")
+            time.sleep(15)
+        return True  # Default to True on error to not lose data
+
 
 def generate_seo_metadata(text: str, title: str) -> dict:
     """
@@ -59,10 +66,10 @@ def generate_seo_metadata(text: str, title: str) -> dict:
     Generates SEO description, tags, and category using Gemini API quickly.
     """
     try:
-        if not hasattr(config, 'GEMINI_API_KEY') or not config.GEMINI_API_KEY:
+        if not hasattr(config, "GEMINI_API_KEY") or not config.GEMINI_API_KEY:
             return {"seo_description": "", "tags": [], "category": "News"}
 
-        model = genai.GenerativeModel('gemini-2.5-flash')
+        model = genai.GenerativeModel("gemini-2.5-flash")
         prompt = f"""
         Analyze this news article titled "{title}".
         Generate the following in JSON format:
@@ -75,19 +82,23 @@ def generate_seo_metadata(text: str, title: str) -> dict:
         TEXT:
         {text[:3000]}
         """
-        
+
         response = model.generate_content(prompt)
         # Parse the JSON response
         import json
         import re
-        
+
         raw_text = response.text
         # Clean up in case Gemini wraps in ```json ... ```
-        raw_text = re.sub(r'```json\n|\n```|```', '', raw_text).strip()
-        
+        raw_text = re.sub(r"```json\n|\n```|```", "", raw_text).strip()
+
         data = json.loads(raw_text)
         return data
-        
+
     except Exception as e:
         log.error(f"Gemini API SEO Generation Error: {e}")
+        import time
+        if "429" in str(e):
+            log.warning("Rate limit reached. Sleeping for 15 seconds before continuing.")
+            time.sleep(15)
         return {"seo_description": "", "tags": [], "category": "News"}

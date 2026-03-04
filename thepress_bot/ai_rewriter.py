@@ -1,22 +1,50 @@
 import asyncio
 import os
 import re
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional
 from playwright.async_api import async_playwright, BrowserContext, Page
 from config import config, GEMINI_URL, CHATGPT_URL
+from state import State
 
 from utils import log
 
+
 async def _create_ai_context(pw: Any) -> BrowserContext:
-    user_data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "browser_profiles", "ai_sessions")
-    return await pw.chromium.launch_persistent_context(
-        user_data_dir, 
-        headless=config.HEADLESS_MODE, 
-        user_agent=config.USER_AGENT,
-        args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
-        ignore_default_args=["--enable-automation"],
-        viewport={"width": 1366, "height": 768}
+    """Enterprise-grade stealth persistent context for AI with SQLite session support."""
+    user_data_dir = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "browser_profiles", "ai_sessions"
     )
+    state = State()
+    
+    # Get session from SQLite and save to a temporary file for Playwright
+    session_data = state.get_session("ai_browser_state")
+    temp_session_path = os.path.join(user_data_dir, "temp_session.json")
+    
+    if session_data:
+        os.makedirs(user_data_dir, exist_ok=True)
+        with open(temp_session_path, "w", encoding="utf-8") as f:
+            import json
+            json.dump(session_data, f)
+
+    context = await pw.chromium.launch_persistent_context(
+        user_data_dir,
+        headless=config.HEADLESS_MODE,
+        args=[
+            "--disable-blink-features=AutomationControlled",
+            "--no-sandbox",
+        ],
+        user_agent=config.USER_AGENT,
+        viewport={"width": 1366, "height": 768},
+        ignore_default_args=["--enable-automation"],
+    )
+    
+    # Apply extra stealth
+    page = context.pages[0] if context.pages else await context.new_page()
+    from playwright_stealth import Stealth
+    await Stealth().apply_stealth_async(page)
+    
+    return context
+
 
 async def _wait_for_ai_response(page: Page, timeout: int = 150) -> str:
     log.info("Waiting for AI response...")
@@ -24,13 +52,17 @@ async def _wait_for_ai_response(page: Page, timeout: int = 150) -> str:
     last_text = ""
     stable_count = 0
     max_checks = timeout // 3
-    
+
     # Selectors for different AI tools
     selectors = [
-        ".prose", ".markdown", "[data-testid='chat-message-content']", 
-        "message-content", "model-response", ".conversation-container"
+        ".prose",
+        ".markdown",
+        "[data-testid='chat-message-content']",
+        "message-content",
+        "model-response",
+        ".conversation-container",
     ]
-    
+
     for i in range(max_checks):
         await asyncio.sleep(3)
         try:
@@ -39,7 +71,7 @@ async def _wait_for_ai_response(page: Page, timeout: int = 150) -> str:
                 "button:has-text('Continue generating')",
                 "button:has-text('Keep generating')",
                 "button[aria-label*='Continue']",
-                ".btn-neutral:has-text('Continue')"
+                ".btn-neutral:has-text('Continue')",
             ]
             for btn_sel in continue_btns:
                 btn = await page.query_selector(btn_sel)
@@ -54,62 +86,68 @@ async def _wait_for_ai_response(page: Page, timeout: int = 150) -> str:
                 if elements:
                     # Get the last message from AI
                     current_text = await elements[-1].inner_text()
-                    if current_text: break
-            
+                    if current_text:
+                        break
+
             if current_text and len(current_text) > 10:
                 if len(current_text) == len(last_text):
                     stable_count += 1
                     # If stable for ~9 seconds, assume finished
-                    if stable_count >= 3: 
-                        log.info(f"AI response stable. Final length: {len(current_text)}")
+                    if stable_count >= 3:
+                        log.info(
+                            f"AI response stable. Final length: {len(current_text)}"
+                        )
                         return current_text
                 else:
                     stable_count = 0
                     last_text = current_text
-                    if i % 5 == 0: log.debug(f"AI still typing... ({len(current_text)} chars)")
+                    if i % 5 == 0:
+                        log.debug(f"AI still typing... ({len(current_text)} chars)")
         except Exception as e:
             log.debug(f"Wait check error: {e}")
             continue
-            
+
     return last_text
+
 
 async def _send_prompt(page: Page, prompt: str) -> Optional[str]:
     # More comprehensive selector list for textareas
     selectors = [
-        "#prompt-textarea", 
+        "#prompt-textarea",
         "textarea[placeholder*='Message']",
         "div[contenteditable='true'][role='textbox']",
-        "textarea", 
-        "[role='textbox']"
+        "textarea",
+        "[role='textbox']",
     ]
     textarea = None
     for sel in selectors:
         try:
             textarea = await page.wait_for_selector(sel, timeout=10000)
-            if textarea: 
+            if textarea:
                 log.info(f"Found input via: {sel}")
                 break
-        except: continue
-        
-    if not textarea: 
+        except Exception:
+            continue
+
+    if not textarea:
         log.error("Could not find AI input textarea.")
         return None
-        
+
     try:
         await textarea.click()
         # Using fill or insert_text for large prompts
         await page.keyboard.insert_text(prompt)
         await asyncio.sleep(1.5)
-        
+
         # Try to find and click the send button
         send_selectors = [
             "button[data-testid='send-button']",
             "button[aria-label*='Send']",
             "button:has(svg[viewBox*='0 0 24 24'])",
             "button.absolute.right-2",
-            "[data-testid='fruitjuice-send-button']"
+            "[data-testid='fruitjuice-send-button']",
         ]
-        
+
         sent = False
         for btn_sel in send_selectors:
             btn = await page.query_selector(btn_sel)
@@ -118,80 +156,107 @@ async def _send_prompt(page: Page, prompt: str) -> Optional[str]:
                 sent = True
                 log.info(f"Clicked send button: {btn_sel}")
                 break
-        
+
         if not sent:
             log.info("Send button not found or not clickable, pressing Enter...")
             await page.keyboard.press("Enter")
-            
+
         return await _wait_for_ai_response(page)
     except Exception as e:
         log.error(f"Error sending prompt: {e}")
         return None
 
+
 def _parse_ai_output(output: str, original_title: str) -> Dict[str, Any]:
     res = {"new_title": original_title, "new_body": "", "seo_desc": "", "tags": []}
-    if not output: return res
-    
+    if not output:
+        return res
+
     log.info(f"Parsing AI output (length: {len(output)})")
-    
+
     # Pre-clean: Remove common AI conversational filler
-    clean_output = re.sub(r'^(Sure|Certainly|Okay|Here is the rewritten article|Here is the headline).*?[:\n]', '', output, flags=re.IGNORECASE | re.DOTALL).strip()
-    
+    clean_output = re.sub(
+        r"^(Sure|Certainly|Okay|Here is the rewritten article|Here is the headline).*?[:\n]",
+        "",
+        output,
+        flags=re.IGNORECASE | re.DOTALL,
+    ).strip()
+
     # Flexible patterns for extraction
     patterns = {
         "new_title": [
             r"TITLE:\s*(.*?)(?=\n(?:BODY|SEO_DESC|TAGS|STRUCTURE):|$)",
             r"HEADLINE:\s*(.*?)(?=\n(?:BODY|SEO_DESC|TAGS|STRUCTURE):|$)",
             r"^# (.*?)$",
-            r"(.*?)(?=\n\nBODY:|$)"
+            r"(.*?)(?=\n\nBODY:|$)",
         ],
         "new_body": [
             r"BODY:\s*(.*?)(?=\n(?:SEO_DESC|TAGS|STRUCTURE|SUMMARY):|$)",
             r"CONTENT:\s*(.*?)(?=\n(?:SEO_DESC|TAGS|STRUCTURE|SUMMARY):|$)",
-            r"(?<=\n\n)(.*?)(?=\n\n(?:SEO_DESC|TAGS|SUMMARY):|$)"
+            r"(?<=\n\n)(.*?)(?=\n\n(?:SEO_DESC|TAGS|SUMMARY):|$)",
         ],
         "seo_desc": [
             r"SEO_DESC:\s*(.*?)(?=\n(?:TAGS|STRUCTURE|SUMMARY):|$)",
             r"DESCRIPTION:\s*(.*?)(?=\n(?:TAGS|STRUCTURE|SUMMARY):|$)",
-            r"SUMMARY:\s*(.*?)(?=\n(?:TAGS|STRUCTURE):|$)"
-        ]
+            r"SUMMARY:\s*(.*?)(?=\n(?:TAGS|STRUCTURE):|$)",
+        ],
     }
-    
+
     for key, p_list in patterns.items():
         for p in p_list:
             match = re.search(p, clean_output, re.S | re.I | re.M)
             if match and match.group(1).strip():
                 res[key] = match.group(1).strip()
                 break
-    
+
     # Post-processing and fallbacks
     if not res["new_body"] or len(res["new_body"]) < 300:
         if len(clean_output) > 500:
             log.info("BODY not found via regex, extracting substantial text block.")
             # If TITLE: was found, try to take everything after it
             if "BODY:" in clean_output:
-                res["new_body"] = clean_output.split("BODY:")[1].split("SEO_DESC:")[0].strip()
+                res["new_body"] = (
+                    clean_output.split("BODY:")[1].split("SEO_DESC:")[0].strip()
+                )
             else:
                 res["new_body"] = clean_output
-        
+
     # Final clean up: Remove any remaining tags
-    for tag in ["BODY:", "TITLE:", "SEO_DESC:", "HEADLINE:", "CONTENT:", "DESCRIPTION:", "SUMMARY:"]:
-        res["new_body"] = re.sub(f"^{tag}", "", res["new_body"], flags=re.I | re.M).strip()
-        res["new_title"] = re.sub(f"^{tag}", "", res["new_title"], flags=re.I | re.M).strip()
-        res["seo_desc"] = re.sub(f"^{tag}", "", res["seo_desc"], flags=re.I | re.M).strip()
-            
+    for tag in [
+        "BODY:",
+        "TITLE:",
+        "SEO_DESC:",
+        "HEADLINE:",
+        "CONTENT:",
+        "DESCRIPTION:",
+        "SUMMARY:",
+    ]:
+        res["new_body"] = re.sub(
+            f"^{tag}", "", res["new_body"], flags=re.I | re.M
+        ).strip()
+        res["new_title"] = re.sub(
+            f"^{tag}", "", res["new_title"], flags=re.I | re.M
+        ).strip()
+        res["seo_desc"] = re.sub(
+            f"^{tag}", "", res["seo_desc"], flags=re.I | re.M
+        ).strip()
+
     # Clean up markdown artifacts
-    res["new_title"] = re.sub(r'^#+\s*', '', res["new_title"]).strip('* ')
+    res["new_title"] = re.sub(r"^#+\s*", "", res["new_title"]).strip("* ")
     res["new_body"] = res["new_body"].replace("```html", "").replace("```", "").strip()
-    
+
     # If title is just "TITLE", fallback to original
     if res["new_title"].upper() == "TITLE":
         res["new_title"] = original_title
 
     return res
 
-async def rewrite_article(original_title: str, original_body: str) -> Optional[Dict[str, Any]]:
-    if not config.PROMPT_ARTICLE: return None
+
+async def rewrite_article(
+    original_title: str, original_body: str
+) -> Optional[Dict[str, Any]]:
+    if not config.PROMPT_ARTICLE:
+        return None
     async with async_playwright() as pw:
         context = None
         try:
@@ -199,29 +264,43 @@ async def rewrite_article(original_title: str, original_body: str) -> Optional[D
             page = await context.new_page()
             url = GEMINI_URL if config.AI_TOOL.lower() == "gemini" else CHATGPT_URL
             await page.goto(url, wait_until="domcontentloaded", timeout=60000)
-            
+
             # Use the article prompt as the primary template
             final_prompt = config.PROMPT_ARTICLE
-            
+
             # If the user has defined separate title/seo prompts and they aren't already integrated
-            if config.PROMPT_TITLE and "{original_title}" in config.PROMPT_TITLE and "TITLE:" not in final_prompt:
+            if (
+                config.PROMPT_TITLE
+                and "{original_title}" in config.PROMPT_TITLE
+                and "TITLE:" not in final_prompt
+            ):
                 final_prompt += "\n\n" + config.PROMPT_TITLE
-            if config.PROMPT_SEO and "{original_body}" in config.PROMPT_SEO and "SEO_DESC:" not in final_prompt:
+            if (
+                config.PROMPT_SEO
+                and "{original_body}" in config.PROMPT_SEO
+                and "SEO_DESC:" not in final_prompt
+            ):
                 final_prompt += "\n\n" + config.PROMPT_SEO
-                
-            final_prompt = final_prompt.replace("{original_title}", original_title).replace("{original_body}", original_body[:8000])
-            
+
+            final_prompt = final_prompt.replace(
+                "{original_title}", original_title
+            ).replace("{original_body}", original_body[:8000])
+
             output = await _send_prompt(page, final_prompt)
-            if not output: return None
+            if not output:
+                return None
             return _parse_ai_output(output, original_title)
         except Exception as e:
             log.error("Rewrite failed: " + str(e))
             return None
         finally:
-            if context: await context.close()
+            if context:
+                await context.close()
+
 
 async def fact_check(orig: str, rew: str) -> str:
-    if not config.PROMPT_FACT_CHECK: return rew
+    if not config.PROMPT_FACT_CHECK:
+        return rew
     log.info("Starting AI Fact Check...")
     async with async_playwright() as pw:
         context = None
@@ -230,15 +309,20 @@ async def fact_check(orig: str, rew: str) -> str:
             page = await context.new_page()
             url = GEMINI_URL if config.AI_TOOL.lower() == "gemini" else CHATGPT_URL
             await page.goto(url, wait_until="domcontentloaded", timeout=60000)
-            
-            final_prompt = config.PROMPT_FACT_CHECK.replace("{original_body}", orig[:5000]).replace("{rewritten_body}", rew[:5000])
+
+            final_prompt = config.PROMPT_FACT_CHECK.replace(
+                "{original_body}", orig[:5000]
+            ).replace("{rewritten_body}", rew[:5000])
             output = await _send_prompt(page, final_prompt)
-            if not output or len(output) < 300: 
-                log.warning("Fact check failed or returned too little text. Using original rewrite.")
+            if not output or len(output) < 300:
+                log.warning(
+                    "Fact check failed or returned too little text. Using original rewrite."
+                )
                 return rew
             return output
         except Exception as e:
             log.error("Fact check failed: " + str(e))
             return rew
         finally:
-            if context: await context.close()
+            if context:
+                await context.close()

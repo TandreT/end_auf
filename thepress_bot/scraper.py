@@ -1,24 +1,26 @@
-﻿import asyncio
+import asyncio
 import os
+import json
 from typing import Dict, List, Optional, Any
 import httpx
 from bs4 import BeautifulSoup
 from googlenewsdecoder import new_decoderv1
 from playwright.async_api import async_playwright, BrowserContext, Page
-from config import config, SCRAPER_PROFILES_DIR
-from utils import log, retry, clean_text, humanize_behavior
+from config import config
+from paths import SCRAPER_PROFILES_DIR
+from utils import retry, humanize_behavior
 from state import State
 
 # в”Ђв”Ђв”Ђ Google News Topic IDs (section-based) в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
 GOOGLE_NEWS_TOPIC_IDS = {
-    "NATION":      "CAAqIggKIhxDQkFTRHdvSkwyMHZNRFZxYUdjU0FtVnVLQUFQAQ",
-    "WORLD":       "CAAqJggKIiBDQkFTRWdvSUwyMHZNRFZ4ZERBU0FtVnVHZ0pWVXlnQVAB",
-    "POLITICS":    "CAAqIQgKIhtDQkFTRGdvSUwyMHZNRFZ4ZERBU0FtVnVLQUFQAQ",
-    "TECHNOLOGY":  "CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRqTVhZU0FtVnVHZ0pWVXlnQVAB",
-    "BUSINESS":    "CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx6TVdZU0FtVnVHZ0pWVXlnQVAB",
-    "SPORTS":      "CAAqJggKIiBDQkFTRWdvSUwyMHZNRFp1ZEdvU0FtVnVHZ0pWVXlnQVAB",
-    "SCIENCE":     "CAAqJggKIiBDQkFTRWdvSUwyMHZNRFp0Y1RjU0FtVnVHZ0pWVXlnQVAB",
-    "HEALTH":      "CAAqIQgKIhtDQkFTRGdvSUwyMHZNR3QwTlRFU0FtVnVLQUFQAQ",
+    "NATION": "CAAqIggKIhxDQkFTRHdvSkwyMHZNRFZxYUdjU0FtVnVLQUFQAQ",
+    "WORLD": "CAAqJggKIiBDQkFTRWdvSUwyMHZNRFZ4ZERBU0FtVnVHZ0pWVXlnQVAB",
+    "POLITICS": "CAAqIQgKIhtDQkFTRGdvSUwyMHZNRFZ4ZERBU0FtVnVLQUFQAQ",
+    "TECHNOLOGY": "CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRqTVhZU0FtVnVHZ0pWVXlnQVAB",
+    "BUSINESS": "CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx6TVdZU0FtVnVHZ0pWVXlnQVAB",
+    "SPORTS": "CAAqJggKIiBDQkFTRWdvSUwyMHZNRFp1ZEdvU0FtVnVHZ0pWVXlnQVAB",
+    "SCIENCE": "CAAqJggKIiBDQkFTRWdvSUwyMHZNRFp0Y1RjU0FtVnVHZ0pWVXlnQVAB",
+    "HEALTH": "CAAqIQgKIhtDQkFTRGdvSUwyMHZNR3QwTlRFU0FtVnVLQUFQAQ",
     "ENTERTAINMENT": "CAAqJggKIiBDQkFTRWdvSUwyMHZNREpxYW5RU0FtVnVHZ0pWVXlnQVAB",
 }
 
@@ -28,38 +30,55 @@ from playwright_stealth import Stealth
 USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
-    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
 ]
 
 VIEWPORTS = [
     {"width": 1920, "height": 1080},
     {"width": 1366, "height": 768},
-    {"width": 1536, "height": 864}
+    {"width": 1536, "height": 864},
 ]
 
+
 async def _create_browser(pw: Any) -> BrowserContext:
-    """Enterprise-grade stealth persistent context for scraper."""
+    """Enterprise-grade stealth persistent context for scraper with SQLite session support."""
     ua = random.choice(USER_AGENTS)
     vp = random.choice(VIEWPORTS)
+    state = State()
     
+    # Get session from SQLite and save to a temporary file for Playwright
+    session_data = state.get_session("scraper_browser_state")
+    temp_session_path = os.path.join(SCRAPER_PROFILES_DIR, "temp_session.json")
+    
+    if session_data:
+        os.makedirs(SCRAPER_PROFILES_DIR, exist_ok=True)
+        with open(temp_session_path, "w", encoding="utf-8") as f:
+            json.dump(session_data, f)
+
     context = await pw.chromium.launch_persistent_context(
         SCRAPER_PROFILES_DIR,
         headless=config.HEADLESS_MODE,
         args=[
-            "--disable-blink-features=AutomationControlled", 
+            "--disable-blink-features=AutomationControlled",
             "--no-sandbox",
-            f"--window-size={vp['width']},{vp['height']}"
         ],
         user_agent=ua,
         viewport=vp,
-        ignore_default_args=["--enable-automation"]
+        ignore_default_args=["--enable-automation"],
     )
+    
+    # Apply extra stealth
+    page = context.pages[0] if context.pages else await context.new_page()
+    await Stealth().apply_stealth_async(page)
+    
     return context
+
 
 async def handle_popups(page: Page) -> None:
     try:
         # 1. Nuclear CSS: Hide overlays and common AD containers
-        await page.add_style_tag(content="""
+        await page.add_style_tag(
+            content="""
             [class*="cookie"], [id*="cookie"], [class*="consent"], [id*="consent"],
             [class*="modal"], [id*="modal"], [class*="overlay"], [id*="overlay"],
             [class*="popup"], [id*="popup"], [class*="banner"], [id*="banner"],
@@ -78,10 +97,11 @@ async def handle_popups(page: Page) -> None:
                 position: static !important; 
                 height: auto !important;
             }
-        """)
+        """
+        )
 
         # 2. Advanced JavaScript to click 'Accept' and remove AD elements
-        await page.evaluate('''() => {
+        await page.evaluate("""() => {
             const keywords = ["Accept", "Agree", "Allow", "OK", "Consent", "I understand", "Got it", "Accept All", "Accept Cookies"];
             const clickButtons = (root) => {
                 const elements = root.querySelectorAll('button, a, span, div');
@@ -108,38 +128,48 @@ async def handle_popups(page: Page) -> None:
             
             document.body.style.overflow = 'auto';
             document.documentElement.style.overflow = 'auto';
-        }''')
+        }""")
         await asyncio.sleep(1)
-    except: pass
+    except Exception:
+        pass
+
 
 import trafilatura
+
 
 async def _extract_article(page: Page) -> Optional[Dict[str, Any]]:
     try:
         title = await page.title()
         print(f"[DEBUG] Page Title: {title}")
         url = page.url
-        
+
         # Try to find featured image from meta tags first
         featured_image = None
-        for meta_sel in ["meta[property='og:image']", "meta[name='twitter:image']", "link[rel='image_src']"]:
+        for meta_sel in [
+            "meta[property='og:image']",
+            "meta[name='twitter:image']",
+            "link[rel='image_src']",
+        ]:
             try:
                 el = await page.query_selector(meta_sel)
                 if el:
-                    content = await el.get_attribute("content") or await el.get_attribute("href")
+                    content = await el.get_attribute(
+                        "content"
+                    ) or await el.get_attribute("href")
                     if content and content.startswith("http"):
                         featured_image = content
                         print(f"[DEBUG] Found featured image in meta: {featured_image}")
                         break
-            except: continue
+            except Exception:
+                continue
 
         # Fallback for featured image
         if not featured_image:
-            featured_image = await page.evaluate('''() => {
+            featured_image = await page.evaluate("""() => {
                 const imgs = Array.from(document.querySelectorAll('img'));
                 const largeImgs = imgs.filter(img => img.naturalWidth > 400 && img.naturalHeight > 300);
                 return largeImgs.length > 0 ? largeImgs[0].src : null;
-            }''')
+            }""")
 
         html = await page.content()
 
@@ -149,58 +179,72 @@ async def _extract_article(page: Page) -> Optional[Dict[str, Any]]:
             src = img.get("src") or img.get("data-src")
             if isinstance(src, str) and src.startswith("http"):
                 # Ignore very small or obvious UI icons
-                if any(x in src.lower() for x in ["icon", "logo", "avatar", "spacer", "pixel", "tracker"]):
+                if any(
+                    x in src.lower()
+                    for x in ["icon", "logo", "avatar", "spacer", "pixel", "tracker"]
+                ):
                     continue
                 # Replace the image with a paragraph text marker
                 new_tag = soup.new_tag("p")
                 new_tag.string = f"[[IMG_SRC:{src}]]"
                 img.replace_with(new_tag)
-                
+
         processed_html = str(soup)
 
         # Phase 2: Trafilatura Extraction (Removes Ads, Menus, Popups automatically)
-        downloaded = trafilatura.extract(processed_html, include_comments=False, include_tables=True, no_fallback=False)
-        
+        downloaded = trafilatura.extract(
+            processed_html,
+            include_comments=False,
+            include_tables=True,
+            no_fallback=False,
+        )
+
         if not downloaded or len(downloaded) < config.MIN_ARTICLE_LEN:
             print(f"[DEBUG] Trafilatura failed or content too short for {url}")
             return None
 
         # --- Content-based Paywall/Subscription Detection ---
         paywall_keywords = [
-            "subscribe to continue reading", "please log in to read", "create an account to read",
-            "this article is for subscribers", "to read the full article", "subscribe for unlimited access",
-            "log in or register to continue", "read the rest of this story with a free account"
+            "subscribe to continue reading",
+            "please log in to read",
+            "create an account to read",
+            "this article is for subscribers",
+            "to read the full article",
+            "subscribe for unlimited access",
+            "log in or register to continue",
+            "read the rest of this story with a free account",
         ]
-        
+
         body_lower = downloaded.lower()
         for kw in paywall_keywords:
             if kw in body_lower:
-                print(f"[DEBUG] Article rejected due to Paywall/Subscription text: '{kw}'")
+                print(
+                    f"[DEBUG] Article rejected due to Paywall/Subscription text: '{kw}'"
+                )
                 return None
 
         return {
             "title": title.strip(),
             "body": downloaded,
             "featured_image": featured_image,
-            "source_url": url
+            "source_url": url,
         }
     except Exception as e:
         print(f"[DEBUG] Extraction error: {e}")
         return None
 
-async def get_article_candidates(google_topic: str, state: State, rss_url: Optional[str] = None) -> List[Dict[str, str]]:
+
+async def get_article_candidates(
+    google_topic: str, state: State, rss_url: Optional[str] = None
+) -> List[Dict[str, str]]:
     if not rss_url:
-        from scraper import GOOGLE_NEWS_TOPIC_IDS
-        topic_id = GOOGLE_NEWS_TOPIC_IDS.get(google_topic.upper())
-        if topic_id:
-            rss_url = f"https://news.google.com/rss/topics/{topic_id}?hl={config.SCRAPER_LANG}&gl={config.SCRAPER_REGION}&ceid={config.SCRAPER_CEID}"
-        else:
-            rss_url = f"https://news.google.com/rss/search?q={google_topic}&hl={config.SCRAPER_LANG}&gl={config.SCRAPER_REGION}&ceid={config.SCRAPER_CEID}"
+        # Construct search-based RSS which is more reliable than Topic IDs
+        rss_url = f"https://news.google.com/rss/search?q={google_topic}&hl={config.SCRAPER_LANG}&gl={config.SCRAPER_REGION}&ceid={config.SCRAPER_CEID}"
 
     print(f"[DEBUG] RSS URL: {rss_url}")
     try:
-        async with httpx.AsyncClient(timeout=25.0, follow_redirects=True) as client:      
-            resp = await client.get(rss_url, headers={"User-Agent": config.USER_AGENT})   
+        async with httpx.AsyncClient(timeout=25.0, follow_redirects=True) as client:
+            resp = await client.get(rss_url, headers={"User-Agent": config.USER_AGENT})
             print(f"[DEBUG] Status Code: {resp.status_code}")
             soup = BeautifulSoup(resp.text, "xml")
             items = soup.find_all("item", limit=15)
@@ -210,32 +254,55 @@ async def get_article_candidates(google_topic: str, state: State, rss_url: Optio
                 try:
                     url = None
                     raw_link = item.link.text.strip() if item.link else ""
-                    
+
                     # If it's a Google News URL, we must decode it. Otherwise, use it directly.
-                    if "news.google.com" in raw_link or "news.url.google.com" in raw_link:
+                    if (
+                        "news.google.com" in raw_link
+                        or "news.url.google.com" in raw_link
+                    ):
                         decoded = new_decoderv1(raw_link)
-                        if isinstance(decoded, dict) and decoded.get('status'):
-                            url = decoded['decoded_url']
+                        if isinstance(decoded, dict) and decoded.get("status"):
+                            url = decoded["decoded_url"]
                         elif isinstance(decoded, str):
                             url = decoded
                     else:
-                        url = raw_link # Standard RSS URL (like rss.app)
+                        url = raw_link  # Standard RSS URL (like rss.app)
 
                     if url:
                         # --- PROFESSIONAL FILTERING SYSTEM ---
-                        
+
                         # 1. Skip non-article URLs
-                        unwanted_paths = ["/live/", "/live-updates", "latest-news-updates", "/privacy-policy", "/terms-and-conditions", "/video-"]
+                        unwanted_paths = [
+                            "/live/",
+                            "/live-updates",
+                            "latest-news-updates",
+                            "/privacy-policy",
+                            "/terms-and-conditions",
+                            "/video-",
+                        ]
                         if any(x in url.lower() for x in unwanted_paths):
                             print(f"[DEBUG] Skipping unwanted URL type: {url}")
                             continue
-                            
+
                         # 2. Skip strictly Paywalled or Subscription-only Domains
                         paywall_domains = [
-                            "nytimes.com", "washingtonpost.com", "wsj.com", "bloomberg.com", 
-                            "thetimes.co.uk", "ft.com", "economist.com", "businessinsider.com",
-                            "theathletic.com", "wired.com", "reuters.com", "telegraph.co.uk",
-                            "newyorker.com", "bostonglobe.com", "latimes.com", "theatlantic.com", "theguardian.com"
+                            "nytimes.com",
+                            "washingtonpost.com",
+                            "wsj.com",
+                            "bloomberg.com",
+                            "thetimes.co.uk",
+                            "ft.com",
+                            "economist.com",
+                            "businessinsider.com",
+                            "theathletic.com",
+                            "wired.com",
+                            "reuters.com",
+                            "telegraph.co.uk",
+                            "newyorker.com",
+                            "bostonglobe.com",
+                            "latimes.com",
+                            "theatlantic.com",
+                            "theguardian.com",
                         ]
                         domain_blocked = False
                         for domain in paywall_domains:
@@ -243,18 +310,19 @@ async def get_article_candidates(google_topic: str, state: State, rss_url: Optio
                                 print(f"[DEBUG] Skipping Paywalled Domain: {url}")
                                 domain_blocked = True
                                 break
-                                
+
                         if domain_blocked:
                             continue
 
                         if not state.has_been_published(url):
-                            results.append({"url": url, "title": item.title.text})        
+                            results.append({"url": url, "title": item.title.text})
                 except Exception as e:
                     print(f"[DEBUG] Decode error: {e}")
             return results
     except Exception as e:
         print(f"[DEBUG] Request error: {e}")
         return []
+
 
 @retry(attempts=3, delay=5.0)
 async def scrape_specific_article(url: str, state: State) -> Optional[Dict[str, Any]]:
@@ -266,29 +334,50 @@ async def scrape_specific_article(url: str, state: State) -> Optional[Dict[str, 
 
             # --- COMPREHENSIVE AD & TRACKER BLOCKING ---
             blocked_domains = [
-                "google-analytics.com", "doubleclick.net", "googlesyndication.com",
-                "googleadservices.com", "googletagmanager.com", "googletagservices.com",
-                "adnxs.com", "adsystem.com", "casalemedia.com", "openx.net",
-                "pubmatic.com", "rubiconproject.com", "taboola.com", "outbrain.com",
-                "criteo.com", "amazon-adsystem.com", "ad-delivery.net", "adnxs.com",
-                "scorecardresearch.com", "quantserve.com", "facebook.net", "facebook.com/tr/",
-                "ads-twitter.com", "ads.linkedin.com", "onetrust.com", "cookiebot.com",
-                "quantcast.mgr.consensu.org", "trustarc.com", "cookie-script.com"
+                "google-analytics.com",
+                "doubleclick.net",
+                "googlesyndication.com",
+                "googleadservices.com",
+                "googletagmanager.com",
+                "googletagservices.com",
+                "adnxs.com",
+                "adsystem.com",
+                "casalemedia.com",
+                "openx.net",
+                "pubmatic.com",
+                "rubiconproject.com",
+                "taboola.com",
+                "outbrain.com",
+                "criteo.com",
+                "amazon-adsystem.com",
+                "ad-delivery.net",
+                "adnxs.com",
+                "scorecardresearch.com",
+                "quantserve.com",
+                "facebook.net",
+                "facebook.com/tr/",
+                "ads-twitter.com",
+                "ads.linkedin.com",
+                "onetrust.com",
+                "cookiebot.com",
+                "quantcast.mgr.consensu.org",
+                "trustarc.com",
+                "cookie-script.com",
             ]
-            
+
             async def block_unwanted(route):
                 url = route.request.url.lower()
                 if any(domain in url for domain in blocked_domains):
                     await route.abort()
-                elif route.request.resource_type in ["image", "media", "font"] and "og:image" not in url:
-                    # Only allow images if they are likely to be article images
+                elif route.request.resource_type in ["media", "font"]:
                     await route.abort()
+                # Allow images so we can detect featured ones, but block small tracking pixels if possible
                 else:
                     await route.continue_()
-            
+
             await page.route("**/*", block_unwanted)
             # -------------------------
-            
+
             await Stealth().apply_stealth_async(page)
 
             await page.goto(url, wait_until="domcontentloaded", timeout=45000)
@@ -297,4 +386,5 @@ async def scrape_specific_article(url: str, state: State) -> Optional[Dict[str, 
             await humanize_behavior(page)
             return await _extract_article(page)
         finally:
-            if context: await context.close()
+            if context:
+                await context.close()
