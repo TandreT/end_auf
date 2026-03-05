@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+env/
+build/
+dist/
+
+# Project Specific
+thepress_bot/settings.json
+thepress_bot/session.json
+thepress_bot/browser_profiles/
+thepress_bot/*.log
+thepress_bot/user_data_*/
+thepress_bot/state_tmp_*.json
+thepress_bot/static/uploads/*
+!thepress_bot/static/uploads/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

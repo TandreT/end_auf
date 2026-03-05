@@ -1,0 +1,13 @@
+@echo off
+title ThePressBot Professional
+echo 🚀 Starting ThePress Bot...
+cd thepress_bot
+if exist requirements.txt (
+    echo 📦 Checking dependencies...
+    pip install -r requirements.txt
+)
+echo 🌐 Updating browser drivers...
+python -m playwright install chromium
+echo 🖥️  Launching GUI...
+python gui.py
+pause
