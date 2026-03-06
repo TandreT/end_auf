@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheEnd Bot - Professional Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+    </div>
+    <div id="toast-container" class="toast-container"></div>
+    
+    <div class="app-container">
+        <nav class="sidebar glass-panel">
+            <div class="logo"><i class="fa-solid fa-robot"></i> <h2>TheEnd Bot</h2></div>
+            <ul class="nav-links">
+                <li class="active" data-tab="dashboard"><i class="fa-solid fa-chart-line"></i> <span>???????</span></li>
+                <li data-tab="queue"><i class="fa-solid fa-list-check"></i> <span>??????????</span></li>
+                <li data-tab="analytics"><i class="fa-solid fa-chart-pie"></i> <span>???????????????</span></li>
+                <li data-tab="quick_process"><i class="fa-solid fa-bolt"></i> <span>???? ???????</span></li>
+                <li data-tab="prompts"><i class="fa-solid fa-wand-magic-sparkles"></i> <span>AI ??????????</span></li>
+                <li data-tab="settings"><i class="fa-solid fa-gear"></i> <span>??????????????</span></li>
+                <li data-tab="topics"><i class="fa-solid fa-list"></i> <span>??????????</span></li>
+                <li data-tab="logs"><i class="fa-solid fa-terminal"></i> <span>?????</span></li>
+            </ul>
+            <div class="sidebar-footer"><span class="version-label">v2.5.0 Professional</span></div>
+        </nav>
+
+        <main class="main-content">
+            <header class="glass-panel top-bar">
+                <div class="bot-status-indicator"><span class="pulse-dot stopped" id="status-dot"></span> <span id="status-text">???? ?????????? ?</span></div>
+                <div class="header-actions"><button id="toggle-bot-btn" class="btn btn-primary btn-sm"><i class="fa-solid fa-play"></i> ??????? ????</button></div>
+            </header>
+
+            <div class="views-container">
+                <section id="dashboard" class="view active">
+                    <h1 class="page-title">??????? ???????</h1>
+                    <div class="dashboard-grid">
+                        <div class="glass-panel main-control-card">
+                            <div class="main-control-icon"><i class="fa-solid fa-microchip"></i></div>
+                            <h3>Auto-Journalist Pro</h3>
+                            <p>??????????: <strong id="dash-status">??????????</strong></p>
+                            <button id="toggle-bot-btn-main" class="btn btn-primary">??????? ????</button>
+                        </div>
+                        <div class="glass-panel info-card" style="--icon-hue: 210;">
+                            <div class="info-card-icon"><i class="fa-solid fa-globe"></i></div>
+                            <div class="info-card-text"><h4>WordPress ????</h4><p id="dash-wp-url">???????? ?...</p></div>
+                        </div>
+                        <div class="glass-panel info-card" style="--icon-hue: 150;">
+                            <div class="info-card-icon"><i class="fa-solid fa-brain"></i></div>
+                            <div class="info-card-text"><h4>AI ?????</h4><p id="dash-ai-tool">???????? ?...</p></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="queue" class="view">
+                    <h1 class="page-title">?????????? ?????????</h1>
+                    <div id="queue-list" class="queue-list"></div>
+                </section>
+
+                <section id="analytics" class="view">
+                    <h1 class="page-title">???????????????</h1>
+                    <div class="analytics-grid" id="analytics-content"></div>
+                </section>
+
+                <section id="quick_process" class="view">
+                    <h1 class="page-title">???? ???????</h1>
+                    <div class="glass-panel quick-scrape-card">
+                        <div style="display: grid; grid-template-columns: 1fr 200px auto; gap: 15px;">
+                            <input type="url" id="manual-url" placeholder="??????? URL ??????..." style="width: 100%; padding: 12px; border-radius: 10px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                            <select id="manual-topic" style="width: 100%; padding: 12px; border-radius: 10px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white;"></select>
+                            <button id="manual-scrape-btn" class="btn btn-primary">??????</button>
+                        </div>
+                        <div id="manual-status" style="margin-top: 15px; font-size: 0.85rem; display: none;"><i class="fa-solid fa-circle-notch fa-spin"></i> ???????? ?...</div>
+                    </div>
+                </section>
+
+                <section id="prompts" class="view">
+                    <h1 class="page-title">AI ??????????</h1>
+                    <div class="glass-panel form-card">
+                        <div class="form-group"><label>??????? ??????? (Template)</label><textarea id="prompt_article" rows="6"></textarea><p style="font-size:0.75rem; color:#888;">?????????? <code>{original_body}</code> ??????:</p></div>
+                        <div class="form-group"><label>???????? ???????</label><textarea id="prompt_title" rows="3"></textarea><p style="font-size:0.75rem; color:#888;">?????????? <code>{original_title}</code> ??????:</p></div>
+                        <div class="form-group"><label>SEO ????????????? ???????</label><textarea id="prompt_seo" rows="3"></textarea><p style="font-size:0.75rem; color:#888;">????????? ???? ? ????? <code>SEO_DESC:</code>-??:</p></div>
+                        <div class="form-group"><label>??????? ???????? (Fact Check)</label><textarea id="prompt_fact_check" rows="4"></textarea><p style="font-size:0.75rem; color:#888;">?????????? <code>{original_body}</code> ? <code>{rewritten_body}</code>:</p></div>
+                        <button id="save-prompts-btn" class="btn btn-success" style="width:100%">???????? ???????????</button>
+                    </div>
+                </section>
+
+                <section id="settings" class="view">
+                    <h1 class="page-title">??????????????</h1>
+                    <div class="glass-panel form-card">
+                        <form id="settings-form">
+                            <h3>WordPress-? ????????</h3>
+                            <div class="form-group"><label>????? URL</label><input type="url" id="wp_url"></div>
+                            <div class="form-group"><label>????????</label><input type="text" id="wp_username"></div>
+                            <div class="form-group"><label>App Password</label><input type="password" id="wp_app_password"></div>
+                            <hr class="divider">
+                            <h3>AI & ???</h3>
+                            <div class="form-group"><label>AI ?????</label><select id="ai_tool"><option value="chatgpt">ChatGPT</option><option value="gemini">Gemini</option></select></div>
+                            <div class="form-group row"><label>??????? ???????????</label><label class="switch"><input type="checkbox" id="auto_publish"><span class="slider round"></span></label></div>
+                            <button type="submit" class="btn btn-success" style="width:100%">???????? ??????</button>
+                        </form>
+                    </div>
+                </section>
+
+                <section id="topics" class="view">
+                    <h1 class="page-title">??????????</h1>
+                    <div class="glass-panel topics-card">
+                        <div id="topics-list" class="topics-list"></div>
+                        <div class="topics-actions" style="margin-top: 20px;">
+                            <button id="add-topic-btn" class="btn btn-outline"><i class="fa-solid fa-plus"></i> ????????? ???????</button>
+                            <button id="save-topics-btn" class="btn btn-success">???????? ???????????</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="logs" class="view">
+                    <h1 class="page-title">?????</h1>
+                    <div class="glass-panel terminal-card"><div id="log-output" class="terminal-body"></div></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="edit-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header"><h2>????????</h2><button class="close-modal" onclick="closeEditModal()">&times;</button></div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-article-id">
+                <div class="form-group"><label>????????</label><input type="text" id="edit-title" style="width:100%"></div>
+                <div class="form-group"><label>?????</label><textarea id="edit-body" rows="15" style="width:100%"></textarea></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-success" onclick="saveEdit()">????????</button></div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+    <script>
+        function closeEditModal() { document.getElementById('edit-modal').style.display = 'none'; }
+        function openEditModal() { document.getElementById('edit-modal').style.display = 'block'; }
+    </script>
+</body>
+</html>

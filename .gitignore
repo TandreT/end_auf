@@ -1,0 +1,23 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Bot specific
+theend_bot/bot_data.db
+theend_bot/bot.log
+theend_bot/static/uploads/*
+theend_bot/browser_profiles/
+theend_bot/user_data_ai/
+theend_bot/user_data_human/
+theend_bot/user_data_images/
+theend_bot/user_data_scraper/
+
+# VS Code
+.vscode/
+
+# Local setup
+*.bat
+!run_bot.bat
+!setup_sessions.bat
+!debug_bot.bat
