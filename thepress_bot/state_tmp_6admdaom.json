@@ -1,0 +1,15 @@
+{
+  "last_topic_index": -1,
+  "published_urls": [],
+  "published_count": 0,
+  "last_run": null,
+  "pending_queue": [],
+  "analytics": {
+    "daily_stats": {},
+    "topic_performance": {},
+    "ai_usage": {
+      "chatgpt": 0,
+      "gemini": 0
+    }
+  }
+}

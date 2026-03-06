@@ -1,0 +1,608 @@
+{
+  "last_topic_index": 1,
+  "last_run": "2026-03-06T04:10:24.648846",
+  "published_count": 52,
+  "published_urls": [
+    "https://www.nytimes.com/2026/02/20/world/americas/cuba-oil-blockade-trump.html",
+    "https://www.tipranks.com/news/3-strong-buy-technology-etfs-with-more-than-30-upside-potential-2",
+    {
+      "url": "https://www.theguardian.com/us-news/live/2026/feb/25/donald-trump-state-of-the-union-us-politics-iran-latest-news-updates",
+      "title": "Tim Walz accuses Trump of withholding $259m in Medicaid funds \u2018to punish blue states\u2019 \u2013 as it happened"
+    },
+    {
+      "url": "https://www.washingtonpost.com/technology/2026/02/24/pentagon-demands-ai-access/",
+      "title": "Hegseth threatens to force AI firm to share tech, escalating Anthropic standoff"
+    },
+    {
+      "url": "https://www.nbcnews.com/world/latin-america/cuba-four-killed-us-boat-violates-territorial-waters-rcna260704",
+      "title": "10 Cubans on U.S. boat intended to carry out an 'armed infiltration,' Havana says"
+    },
+    {
+      "url": "https://www.npr.org/2026/02/26/nx-s1-5685107/online-review-survey-feedback-fatigue-amazon-shopping",
+      "title": "Every business wants your review. What's with the feedback frenzy?"
+    },
+    {
+      "url": "https://www.theguardian.com/us-news/live/2026/feb/26/us-politics-latest-news-hillary-clinton-jeffrey-epstein-donald-trump",
+      "title": "Hillary Clinton testifies that she has no information on Epstein\u2019s criminal activities in House oversight hearing \u2013 live"
+    },
+    {
+      "url": "https://www.theguardian.com/technology/2026/feb/26/how-to-replace-amazon-google-x-meta-apple-alternatives",
+      "title": "Leave big tech behind! How to replace Amazon, Google, X, Meta, Apple \u2013 and more"
+    },
+    {
+      "url": "https://example.com/test-dup",
+      "title": "Test Duplicate Article",
+      "date": "2026-02-28T14:00:28.172100"
+    },
+    {
+      "url": "https://example.com/test-dup",
+      "title": "Test Duplicate Article",
+      "date": "2026-02-28T14:00:34.681933"
+    },
+    {
+      "url": "https://videocardz.com/privacy-policy",
+      "title": "Rewritten: Privacy Policy | VideoCardz.com",
+      "date": "2026-02-28T14:03:58.402873"
+    },
+    {
+      "url": "https://www.theguardian.com/us-news/live/2026/feb/27/bill-clinton-jeffrey-epstein-donald-trump-us-politics-latest-news-updates?filterKeyEvents=false&page=with%3Ablock-69a2194a8f08e575db5bd1f4#block-69a2194a8f08e575db5bd1f4",
+      "title": "Fox Host Falsely Claims Trump Never Flew on Epstein\u2019s Jet as Records Show Multiple Trips",
+      "date": "2026-02-28T15:48:51.009490"
+    },
+    {
+      "url": "https://www.theguardian.com/us-news/live/2026/feb/27/bill-clinton-jeffrey-epstein-donald-trump-us-politics-latest-news-updates?filterKeyEvents=false&page=with%3Ablock-69a2194a8f08e575db5bd1f4#block-69a2194a8f08e575db5bd1f4",
+      "title": "Fox Host Falsely Claims Trump Never Flew on Epstein\u2019s Jet as Records Tell a Different Story",
+      "date": "2026-02-28T16:09:34.802192"
+    },
+    {
+      "url": "https://www.theguardian.com/us-news/live/2026/feb/27/bill-clinton-jeffrey-epstein-donald-trump-us-politics-latest-news-updates?filterKeyEvents=false&page=with%3Ablock-69a2194a8f08e575db5bd1f4#block-69a2194a8f08e575db5bd1f4",
+      "title": "Fox Host Falsely Claims Trump Never Flew on Epstein Jet",
+      "date": "2026-02-28T18:13:26.889836"
+    },
+    {
+      "url": "https://www.zdnet.com/article/everything-announced-at-samsung-unpacked-2026/",
+      "title": "Samsung Unpacked 2026: Galaxy S26 Ultra, Buds 4 Pro Revealed",
+      "date": "2026-02-28T18:23:00.553818"
+    },
+    {
+      "url": "https://www.theguardian.com/info/cookies",
+      "title": "Guardian Cookie Policy Exposed: How Your Data Gets Used",
+      "date": "2026-02-28T18:29:08.596804"
+    },
+    {
+      "url": "https://www.businessinsider.com/us-forces-air-defense-battles-fight-with-iran-official-2026-2",
+      "title": "US Forces Engage Iranian Missiles in Middle East Air Battles",
+      "date": "2026-02-28T18:31:11.901182"
+    },
+    {
+      "url": "https://techcrunch.com/2026/02/27/india-disrupts-access-to-popular-developer-platform-supabase-with-blocking-order/",
+      "title": "India Blocks Supabase Access in Developer Platform Crackdown",
+      "date": "2026-02-28T18:46:55.265700"
+    },
+    {
+      "url": "https://techcrunch.com/2026/02/27/ultrahuman-unveils-new-smart-ring-as-it-awaits-u-s-clearance-after-oura-dispute/",
+      "title": "Ultrahuman Launches Redesigned Smart Ring to Reclaim US Market",
+      "date": "2026-02-28T19:01:54.392410"
+    },
+    {
+      "url": "https://edition.cnn.com/2026/02/27/politics/iran-missiles-trump-intelligence-nuclear",
+      "title": "Iran Missile Claim Not Backed by US Intelligence Sources",
+      "date": "2026-02-28T19:09:55.829815"
+    },
+    {
+      "url": "https://www.bbc.com/news/videos/clyx9eprwreo",
+      "title": "Iran Smoke Rises as Trump Signals Regime Change",
+      "date": "2026-02-28T19:11:50.342383"
+    },
+    {
+      "url": "https://www.washingtonpost.com/world/2026/02/28/israel-strikes-iran-live-updates/",
+      "title": "Breaking: U.S., Israel Strike Iran; Tehran Retaliates",
+      "date": "2026-02-28T19:24:07.563895"
+    },
+    {
+      "url": "https://www.purexbox.com/features/who-is-asha-sharma-a-look-back-at-the-career-of-the-new-xbox-boss",
+      "title": "Xbox Names Asha Sharma New Boss After Spencer Retirement",
+      "date": "2026-02-28T19:26:14.736279"
+    },
+    {
+      "url": "https://www.nytimes.com/2026/02/27/us/politics/trump-midterms-state-of-the-union.html",
+      "title": "Trump Ramps Up Midterm Push After State of the Union",
+      "date": "2026-02-28T19:38:35.727334"
+    },
+    {
+      "url": "https://www.cnbc.com/2026/02/28/explosions-heard-across-middle-east-as-iran-retaliates-to-us-strikes.html",
+      "title": "Breaking: Iran Retaliates After U.S.-Israel Strikes, Region Erupts",
+      "date": "2026-02-28T19:40:59.371701"
+    },
+    {
+      "url": "https://www.washingtonpost.com/world/2026/02/28/israel-strikes-iran-live-updates/",
+      "title": "Breaking: U.S., Israel Strike Iran; Tehran Retaliates",
+      "date": "2026-02-28T19:47:49.410491"
+    },
+    {
+      "url": "https://www.nytimes.com/2026/02/28/us/politics/poll-americans-support-iran-attack.html",
+      "title": "Americans Oppose Iran Strike, Poll Shows Just 21% Support",
+      "date": "2026-03-01T00:34:02.807827"
+    },
+    {
+      "url": "https://www.reuters.com/world/middle-east/prior-iran-attacks-cia-assessed-khamenei-would-be-replaced-by-hardline-irgc-2026-02-28/",
+      "title": "CIA Assessed IRGC Could Replace Khamenei Before Iran Strikes",
+      "date": "2026-03-01T00:36:07.175393"
+    },
+    {
+      "url": "https://www.cnbc.com/2026/02/28/berkshire-ceo-abel-vows-to-keep-buffetts-culture-of-disciplined-investing-in-first-annual-letter.html",
+      "title": "Berkshire CEO Greg Abel Vows Buffett Discipline in First Letter",
+      "date": "2026-03-01T00:48:13.208322"
+    },
+    {
+      "url": "https://www.cnbc.com/2026/02/28/xiaomi-17-and-17-ultra-launch-price-specs.html",
+      "title": "Xiaomi 17 Launches as Memory Chip Prices Soar",
+      "date": "2026-03-01T00:49:48.390660"
+    },
+    {
+      "url": "https://www.nytimes.com/2026/02/28/us/politics/trump-iran-intelligence.html",
+      "title": "U.S. Influence in Iran May Be Limited After Strike",
+      "date": "2026-03-01T01:02:12.094135"
+    },
+    {
+      "url": "https://fortune.com/2026/02/28/ai-scare-trade-mass-layoffs-white-collar-recession-citrini-shumer-viral-doomsday-essays/",
+      "title": "AI Layoff Fears Roil Markets as Block Cuts 40%",
+      "date": "2026-03-01T01:14:42.688916"
+    },
+    {
+      "url": "https://www.droid-life.com/2026/02/27/samsung-increases-galaxy-s26-ultra-discount/",
+      "title": "Samsung Boosts Galaxy S26 Ultra Pre-Order Savings to $930",
+      "date": "2026-03-01T01:16:08.237652"
+    },
+    {
+      "url": "https://www.theguardian.com/us-news/2026/feb/28/trump-unprovoked-attack-on-iran-has-no-mandate-and-no-clear-objective",
+      "title": "Trump Orders Iran Strikes, Sidelines Congress and Diplomacy",
+      "date": "2026-03-01T01:27:56.806560"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-02-27/mfs-creditors-warn-of-930-million-shortfall-from-double-pledges",
+      "title": "MFS Creditors Warn of \u00a3930M Collateral Shortfall",
+      "date": "2026-03-01T01:40:10.139038"
+    },
+    {
+      "url": "https://arstechnica.com/security/2026/02/google-is-using-clever-math-to-quantum-proof-https-certificates/",
+      "title": "Google Quantum-Proofs HTTPS Without Slowing the Internet",
+      "date": "2026-03-01T01:41:58.723110"
+    },
+    {
+      "url": "https://edition.cnn.com/2026/02/28/politics/trump-iran-strikes-decision",
+      "title": "Trump Launches \u201cMassive\u201d Iran Strikes, Warns US Lives at Risk",
+      "date": "2026-03-01T01:53:53.533880"
+    },
+    {
+      "url": "https://www.theguardian.com/info/cookies",
+      "title": "Guardian Cookie Policy Reveals How Site Tracks Users",
+      "date": "2026-03-01T01:55:17.151699"
+    },
+    {
+      "url": "https://www.purexbox.com/features/who-is-asha-sharma-a-look-back-at-the-career-of-the-new-xbox-boss",
+      "title": "Xbox Names Asha Sharma as New Boss After Leadership Shakeup",
+      "date": "2026-03-01T02:10:56.134469"
+    },
+    {
+      "url": "https://edition.cnn.com/2026/02/28/politics/trump-iran-strikes-decision",
+      "title": "Breaking: Trump Launches Massive Iran Strikes After Weeks of Deliberation",
+      "date": "2026-03-01T02:22:42.780255"
+    },
+    {
+      "url": "https://www.theguardian.com/us-news/2026/feb/28/trump-unprovoked-attack-on-iran-has-no-mandate-and-no-clear-objective",
+      "title": "Trump Launches Iran Strikes Without Congressional Mandate",
+      "date": "2026-03-01T02:23:53.811409"
+    },
+    {
+      "url": "https://www.pokemon.com/uk/pokemon-news/the-pokemon-centers-game-boy-jukebox-hits-all-the-right-notes",
+      "title": "Pok\u00e9mon Center Game Boy Jukebox Revives Red and Blue Classics",
+      "date": "2026-03-01T02:38:17.688066"
+    },
+    {
+      "url": "https://www.theguardian.com/info/cookies",
+      "title": "Guardian Cookie Policy Reveals How Your Data Fuels Ads",
+      "date": "2026-03-01T02:50:09.503358"
+    },
+    {
+      "url": "https://www.reuters.com/sustainability/boards-policy-regulation/berkshire-ceo-abel-seeks-reassure-shareholders-after-taking-baton-buffett-2026-02-28/",
+      "title": "Berkshire CEO Greg Abel Vows Stability After Buffett Exit",
+      "date": "2026-03-01T03:03:51.630145"
+    },
+    {
+      "url": "https://www.theverge.com/tech/886135/trump-mobile-t1-phone-htc-u24-pro",
+      "title": "Trump Phone Resembles HTC U24 Pro, Raising Fresh Questions",
+      "date": "2026-03-01T03:05:21.297704"
+    },
+    {
+      "url": "https://www.theguardian.com/info/cookies",
+      "title": "Guardian Cookie Policy: How Tracking and Ads Work",
+      "date": "2026-03-01T03:17:12.339190"
+    },
+    {
+      "url": "https://www.nytimes.com/2026/02/28/world/middleeast/iran-retaliatory-strikes-region.html",
+      "title": "Iran Strikes U.S. Bases Across Middle East After Offensive",
+      "date": "2026-03-01T03:18:56.118630"
+    },
+    {
+      "url": "https://www.theverge.com/tech/886135/trump-mobile-t1-phone-htc-u24-pro",
+      "title": "Trump Phone Resembles HTC U24 Pro, Raising New Questions",
+      "date": "2026-03-01T03:32:25.307910"
+    },
+    {
+      "url": "https://www.nytimes.com/2026/02/28/us/politics/trump-peace-president-war.html",
+      "title": "Trump Orders Iran Strikes, Seeks Regime Change",
+      "date": "2026-03-01T14:25:48.337471"
+    },
+    {
+      "url": "https://www.thestreet.com/investing/veteran-analyst-sends-shocking-message-on-nvidia-after-earnings",
+      "title": "Nvidia Stock Drops After Earnings \u2014 Here\u2019s Why",
+      "date": "2026-03-01T14:38:20.666384"
+    },
+    {
+      "url": "https://techcrunch.com/2026/02/28/xiaomi-launches-17-ultra-smartphone-an-airtag-clone-and-an-ultra-slim-powerbank/",
+      "title": "Xiaomi Unveils 17 Ultra, AirTag Rival, Slim Power Bank",
+      "date": "2026-03-01T14:40:39.724865"
+    },
+    {
+      "url": "https://www.theguardian.com/world/2026/feb/28/iran-attack-us-political-reaction",
+      "title": "US Lawmakers Slam Trump\u2019s Iran Strikes as Unauthorized War",
+      "date": "2026-03-01T14:53:03.702233"
+    },
+    {
+      "url": "https://www.nytimes.com/2026/02/28/world/middleeast/iran-khameni-celebrations.html",
+      "title": "Iran Crowds Celebrate Khamenei\u2019s Death After U.S.-Israel Strikes",
+      "date": "2026-03-01T14:54:48.210581"
+    },
+    {
+      "url": "https://www.restaurantbusinessonline.com/operations/need-cook-4000-people-day-these-chefs-use-rational-technology",
+      "title": "Sea Pines Resort Chefs Cook 4,000 Daily With RATIONAL Tech",
+      "date": "2026-03-01T15:08:58.903094"
+    },
+    {
+      "url": "https://www.theguardian.com/info/cookies",
+      "title": "Guardian Cookie Policy Explains Tracking, Ads and Data Use",
+      "date": "2026-03-01T15:16:58.027832"
+    },
+    {
+      "url": "https://www.restaurantbusinessonline.com/operations/need-cook-4000-people-day-these-chefs-use-rational-technology",
+      "title": "RATIONAL Technology Helps Chefs Cook 4,000 Meals Daily",
+      "date": "2026-03-01T15:31:49.234559"
+    },
+    {
+      "url": "https://www.pcmag.com/picks/best-vpns-for-tiktok",
+      "title": "TikTok VPNs 2026: Best Tested Picks After Ban Drama",
+      "date": "2026-03-01T15:33:40.106343"
+    },
+    {
+      "url": "https://www.theguardian.com/info/cookies",
+      "title": "Cookie Policy Exposed: How Guardian Tracks and Targets Users",
+      "date": "2026-03-01T15:45:44.124355"
+    },
+    {
+      "url": "https://www.reuters.com/world/middle-east/four-injured-after-incident-dubai-international-airport-dubai-media-office-says-2026-02-28/",
+      "title": "Dubai Airport, Burj Al Arab Hit in Iranian Strikes",
+      "date": "2026-03-01T15:46:43.646727"
+    },
+    {
+      "url": "https://www.reuters.com/business/us-producer-prices-increase-more-than-expected-january-2026-02-27/",
+      "title": "US Producer Prices Jump 0.5% in January, Rate Cuts Unlikely",
+      "date": "2026-03-01T16:00:54.192972"
+    },
+    {
+      "url": "https://www.pcmag.com/picks/best-vpns-for-tiktok",
+      "title": "TikTok VPNs 2026: Best Tested Picks After Ban Scare",
+      "date": "2026-03-01T16:02:41.713886"
+    },
+    {
+      "url": "https://www.theguardian.com/info/cookies",
+      "title": "Guardian Cookie Policy Reveals How Your Data Drives Ads",
+      "date": "2026-03-01T16:14:49.320294"
+    },
+    {
+      "url": "https://privacy.aljazeera.net/cookie/",
+      "title": "Al Jazeera Cookie Policy Explains Data Use, No Profiling",
+      "date": "2026-03-01T16:15:53.898783"
+    },
+    {
+      "url": "https://www.restaurantbusinessonline.com/operations/need-cook-4000-people-day-these-chefs-use-rational-technology",
+      "title": "RATIONAL Technology Powers 4,000 Daily Meals at Sea Pines",
+      "date": "2026-03-01T16:30:22.711506"
+    },
+    {
+      "url": "https://www.pcmag.com/picks/best-vpns-for-tiktok",
+      "title": "TikTok VPNs 2026: Best Tested Picks for U.S. Access",
+      "date": "2026-03-01T16:32:17.125924"
+    },
+    {
+      "url": "https://www.theguardian.com/info/cookies",
+      "title": "Guardian Cookie Policy Explains Tracking, Ads and User Controls",
+      "date": "2026-03-01T16:44:20.030890"
+    },
+    {
+      "url": "https://www.dw.com/en/iran-israel-attacks-heart-of-tehran-as-conflict-spreads-across-gulf-region/live-76171074",
+      "title": "Iran Conflict Escalates After Israel Strikes \u2018Heart of Tehran\u2019",
+      "date": "2026-03-01T16:45:52.906169"
+    },
+    {
+      "url": "https://www.pcmag.com/picks/best-vpns-for-tiktok",
+      "title": "TikTok VPNs 2026: Best Tested Picks Revealed",
+      "date": "2026-03-01T17:00:53.295047"
+    },
+    {
+      "url": "https://www.theguardian.com/info/cookies",
+      "title": "Guardian Cookie Policy: Here\u2019s How Your Data Gets Used",
+      "date": "2026-03-01T17:12:55.254837"
+    },
+    {
+      "url": "https://www.reuters.com/business/energy/opec-debates-oil-output-boost-us-war-iran-disrupts-shipments-2026-03-01/",
+      "title": "OPEC+ Boosts Oil Output as Iran War Halts Shipments",
+      "date": "2026-03-01T17:26:54.558792"
+    },
+    {
+      "url": "https://www.pcmag.com/picks/best-vpns-for-tiktok",
+      "title": "TikTok VPNs 2026: Best Picks After ByteDance Deal",
+      "date": "2026-03-01T17:28:52.087875"
+    },
+    {
+      "url": "https://www.theguardian.com/us-news/2026/feb/28/joe-biden-donald-trump-midterm-elections",
+      "title": "Biden Warns Trump Will Try to \u2018Steal\u2019 Midterms",
+      "date": "2026-03-01T17:40:32.146200"
+    },
+    {
+      "url": "https://www.npr.org/2026/03/01/nx-s1-5731365/us-israeli-strikes-region",
+      "title": "Breaking: U.S.-Israeli Strikes in Iran Escalate Into Day Two",
+      "date": "2026-03-01T17:42:30.011471"
+    },
+    {
+      "url": "https://www.wsj.com/business/energy-oil/a-new-threat-to-power-grids-data-centers-unplugging-at-once-741f1bda",
+      "title": "Data Centers Unplug at Once, Expose New Grid Threat",
+      "date": "2026-03-01T17:54:54.626741"
+    },
+    {
+      "url": "https://www.pcmag.com/picks/best-vpns-for-tiktok",
+      "title": "Best VPNs for TikTok in 2026: Tested, Ranked, Updated",
+      "date": "2026-03-01T17:57:22.887193"
+    },
+    {
+      "url": "https://www.nytimes.com/2026/02/28/us/politics/trump-iran-attack-midterms.html",
+      "title": "Trump Iran Strike Shakes Midterms, Splits Both Parties",
+      "date": "2026-03-01T18:09:43.620722"
+    },
+    {
+      "url": "https://www.reuters.com/world/middle-east/khameneis-absence-pragmatist-larijani-emerges-power-broker-iran-2026-03-01/",
+      "title": "Iran Power Shift: Larijani Emerges After Khamenei Killed",
+      "date": "2026-03-01T18:11:59.854072"
+    },
+    {
+      "url": "https://www.nytimes.com/live/2026/02/28/world/iran-strikes-trump",
+      "title": "Iran Says Supreme Leader Killed in U.S.-Israeli Strikes",
+      "date": "2026-03-06T03:41:22.210534"
+    },
+    {
+      "url": "https://www.reuters.com/world/middle-east/uk-sending-four-extra-typhoon-jets-qatar-pm-starmer-says-2026-03-05/",
+      "title": "UK Sends Typhoon Jets to Qatar as Middle East Tensions Escalate",
+      "date": "2026-03-06T03:42:51.561530"
+    },
+    {
+      "url": "https://www.wsj.com/business/berkshire-hathaway-resumes-share-buybacks-c4b1bbce",
+      "title": "Berkshire CEO Greg Abel Restarts Buybacks, Invests $15M Himself",
+      "date": "2026-03-06T03:54:22.138600"
+    },
+    {
+      "url": "https://www.theverge.com/gadgets/889128/macbook-neo-vs-older-macbook-air",
+      "title": "MacBook Neo vs. MacBook Air: Here\u2019s Why Finding One Matters",
+      "date": "2026-03-06T03:56:09.048247"
+    },
+    {
+      "url": "https://www.nytimes.com/2026/03/05/us/politics/trump-noem-mullin-oklahoma-senate-seat-republicans.html",
+      "title": "Trump\u2019s Mullin Nomination Triggers Oklahoma GOP Scramble for Senate Seat",
+      "date": "2026-03-06T04:08:31.216500"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-03-05/iran-s-next-leader-assembly-of-experts-nears-naming-khamenei-s-successor",
+      "title": "Breaking: Iran Supreme Leader Succession Looms as U.S. Watches",
+      "date": "2026-03-06T04:10:21.613165"
+    }
+  ],
+  "pending_queue": [
+    {
+      "title": "Fox Host Falsely Claims Trump Never Flew on Epstein Jet",
+      "body": "BODY: Kayleigh McEnany falsely told Fox News viewers that Donald Trump never flew on Jeffrey Epstein\u2019s private jet. Public records show otherwise.\n\nMcEnany made the claim Friday during a segment about former President Bill Clinton\u2019s testimony before the House oversight committee regarding his ties to Epstein, the late sex offender.\n\n\u201cI would note that Donald Trump was not on the plane,\u201d McEnany said. She added that grouping Trump with Clinton, who she said flew on the jet \u201c17 times, 27 times,\u201d would be unfair.\n\nJustice Department records contradict her statement.\n\nFlight Logs Tell a Different Story\n\nClinton flew on Epstein\u2019s jet 26 times during six trips between February 2002 and November 2003, according to previously released records.\n\nHowever, emails made public by the Justice Department show Trump also appeared on Epstein\u2019s flight logs multiple times.\n\nIn a 2020 email exchange released in December, a federal prosecutor involved in discussions surrounding the trial of Ghislaine Maxwell wrote that newly received flight records reflected Trump traveled on Epstein\u2019s jet \u201cmany more times than previously has been reported (or that we were aware), including during the period we would expect to charge in a Maxwell case.\u201d\n\nThe prosecutor stated Trump was listed as a passenger on at least eight flights between 1993 and 1996, including at least four flights on which Maxwell was also present.\n\nThe records indicate Trump traveled at various times with Marla Maples, his daughter Tiffany, and his son Eric.\n\nDetails From Prosecutors\n\nThe same prosecutor noted that on one 1993 flight, only Trump and Epstein were listed as passengers.\n\nOn another flight that year, Epstein, Trump, and a then-20-year-old woman were the only passengers, according to the email.\n\nTwo additional flights included women who would be possible witnesses in a Maxwell case, the prosecutor wrote.\n\nMaxwell was tried in Manhattan and convicted in 2021.\n\nThe Justice Department has not publicly identified the 20-year-old woman listed on the 1993 flight.\n\nConnections Resurface\n\nSeparate emails released in the same batch of documents show Epstein later told a reporter that he had \u201cgave\u201d a woman he dated in 1993 to Trump two years later.\n\nEpstein also sent the reporter photos of the woman, identified as Norwegian cosmetics heiress Celina Midelfart, who was born in 1973 and dated Trump in the late 1990s.\n\nPhotographs show Midelfart with Epstein at Mar-a-Lago on Feb. 22, 1997, the same night a widely circulated image was taken of Trump with his hand on Epstein\u2019s shoulder.\n\nYears later, Midelfart\u2019s name surfaced again.\n\nIn a 2025 memoir excerpt published by the Guardian, former Norwegian Prime Minister Jens Stoltenberg described a 2017 meeting with Trump in which the president mentioned his former girlfriend from Norway.\n\nAccording to Stoltenberg\u2019s account, Trump asked whether Norwegian media coverage of their relationship had been positive or negative.\n\nThe episode underscores how long-standing associations between Trump and Epstein continue to draw scrutiny.\n\nMcEnany did not address the flight records during the segment. Fox News has not publicly corrected her statement.",
+      "category_id": 2,
+      "topic_name": "US Politics",
+      "image_path": "C:\\Users\\andre\\Desktop\\end_auf\\thepress_bot\\static\\uploads\\img_3764c5d32f99.jpg",
+      "source_url": "https://www.theguardian.com/us-news/live/2026/feb/27/bill-clinton-jeffrey-epstein-donald-trump-us-politics-latest-news-updates?filterKeyEvents=false&page=with%3Ablock-69a2194a8f08e575db5bd1f4#block-69a2194a8f08e575db5bd1f4",
+      "tags": [],
+      "seo_desc": "Fox News host Kayleigh McEnany falsely claimed Trump never flew on Epstein\u2019s jet. Justice Dept records show multiple flights. Read more.",
+      "ai_tool": "chatgpt",
+      "status": "published",
+      "id": "20260228181326888854",
+      "added_at": "2026-02-28T18:13:26.888872",
+      "published_url": "https://thepressusa.ru/fox-host-falsely-claims-trump-never-flew-on-epstein-jet/"
+    },
+    {
+      "title": "Samsung Unpacked 2026: Galaxy S26 Ultra, Buds 4 Pro Revealed",
+      "body": "BODY: Samsung just raised prices, doubled down on AI, and put privacy front and center.\n\nAt its first Unpacked event of 2026, Samsung unveiled the Galaxy S26 lineup, Galaxy Buds 4 series, and new software features aimed at making its devices smarter and more secure. The new phones cost more than last year\u2019s models, but they also pack upgraded chips, larger displays, and new AI tools.\n\nThe Galaxy S26 lineup runs on Qualcomm\u2019s Snapdragon 8 Elite Gen 5 chipset. Displays are larger, with thinner bezels across the lineup.\n\nThe Ultra model leads the upgrades. It supports 60W charging and introduces a new Privacy Display designed to limit on-screen visibility from side angles. Samsung also upgraded thermal management on the Ultra.\n\nSamsung said the S26 series puts privacy \u201cat the heart\u201d of the experience, extending beyond the display to software features.\n\nIn addition, Samsung updated its camera software with AI-powered editing tools built directly into its apps, allowing users to make quick photo adjustments.\n\nAI Takes Center Stage\n\nAI dominated the keynote.\n\nSamsung unveiled an \u201call-new\u201d Bixby and expanded AI integrations across the S26 lineup and Galaxy Buds 4. The company also previewed refinements to OneUI 8.5, including improved notifications and deeper Bixby interactions. Samsung described the experience as a more \u201cagentic\u201d approach to AI on phones.\n\nMeanwhile, new video stabilization features arrive on the S26 series, aimed at delivering steadier footage.\n\nGalaxy Buds 4 vs. Buds 4 Pro\n\nSamsung also launched the Galaxy Buds 4 and Buds 4 Pro, focusing on sound quality, comfort, and AI controls.\n\nThe Buds 4 Pro cost $249.\n\nThe Buds 4 Pro add a better microphone, larger battery, tighter ear tip seal, and a higher IP57 rating, compared to IP54 on the standard Buds 4. The Pro model also features refined adaptive ANC 2.0, while the Buds 4 use adaptive ANC 1.0.\n\nSustainability and What\u2019s Next\n\nDuring the keynote, Samsung addressed environmental concerns tied to AI and hardware production.\n\nThe company pledged to return more water to the environment than it consumes. It also highlighted efforts to build wells, support restoration projects, and help restore coral reefs.\n\n\u201cInnovation can help conserve the planet,\u201d said Cassie Smith, representing Samsung\u2019s corporate sustainability arm.\n\nAs the event wrapped, Samsung did not announce any surprise hardware beyond the S26 lineup and Buds 4 series. The company may reveal more at Mobile World Congress next week.\n\nFor now, Samsung\u2019s 2026 strategy is clear: deeper AI integration, upgraded hardware, and a sharper focus on privacy.",
+      "category_id": 5,
+      "topic_name": "Tech",
+      "image_path": "C:\\Users\\andre\\Desktop\\end_auf\\thepress_bot\\static\\uploads\\img_d81b968fb47b.jpg",
+      "source_url": "https://www.zdnet.com/article/everything-announced-at-samsung-unpacked-2026/",
+      "tags": [],
+      "seo_desc": "Samsung Unpacked 2026 unveiled Galaxy S26 Ultra, Privacy Display, and Buds 4 Pro. See prices, AI upgrades, and preorder details now. Read more.",
+      "ai_tool": "chatgpt",
+      "status": "published",
+      "id": "20260228182300552748",
+      "added_at": "2026-02-28T18:23:00.552766",
+      "published_url": "https://thepressusa.ru/samsung-unpacked-2026-galaxy-s26-ultra-buds-4-pro-revealed/"
+    },
+    {
+      "title": "Guardian Cookie Policy Exposed: How Your Data Gets Used",
+      "body": "BODY: Guardian News & Media Limited uses cookies and similar technologies to track how you use its websites and apps \u2014 and to tailor what you see.\n\nThe policy applies to theguardian.com and the company\u2019s related apps. It explains what data the Guardian collects, how it uses that data, and how users can control certain tracking tools. Some other Guardian sites and services operate under separate cookie policies.\n\nA cookie is a small file made up of letters and numbers. Websites place it on your device when you visit. Your browser stores it on your computer, tablet, or phone. When you return, the site can recognize your device.\n\nThe policy also covers other technologies that store or access information on a user\u2019s device. These include device fingerprinting, local storage, pixels, and scripts. For simplicity, the Guardian refers to all of them as \u201ccookies.\u201d\n\nWhat Counts as a Cookie\n\nDevice fingerprinting identifies a device without relying on traditional cookies. In Australia, the Guardian\u2019s partner Ipsos Iris may collect an IP address, monitor settings, browser type, and operating system to create a unique serial number that constitutes a digital \u201cfingerprint.\u201d\n\nLocal storage saves data in a device\u2019s cache, for example to help content load faster.\n\nPixels are tiny graphic files used to track user behavior and site conversions.\n\nScripts are small programs embedded in webpages that add functionality and may access device information.\n\nFirst-party cookies are set by or on behalf of the Guardian when you use its site. Third-party cookies are set by organizations other than the Guardian. Some Guardian pages contain content from or link to external sites that may set their own cookies. Sharing a Guardian link on another platform may also trigger a cookie from that service.\n\nWhy the Guardian Uses Cookies\n\nThe Guardian says it uses cookies to improve user experience and deliver relevant content.\n\nCookies help show journalism tailored to readers\u2019 interests. They support features for signed-in users and guest accounts, including tailored messaging, remembering preferences across devices, and showing Guardian products and services that are relevant.\n\nThey also help the company understand how long readers stay on a page and which articles they read next. Cookies can remind users to complete online registration and help identify and remedy technical problems.\n\nIn addition, the Guardian works with partners to deliver relevant advertising.\n\nTypes of Cookies on the Site\n\nStrictly necessary cookies provide services users have requested. They keep users logged in and allow comments. Users cannot switch them off through the site\u2019s privacy settings. Blocking them in a browser may break certain features and prevent saved preferences about cookies.\n\nPerformance cookies measure how often users visit and how they use the site. The Guardian uses this data to better understand engagement with its journalism and improve the overall experience, including which pages are most frequently visited and by which types of users.\n\nFunctionality cookies recognize users and remember preferences or settings when they return. For example, a reader in the United Kingdom will see the UK homepage rather than the US or Australia editions.\n\nAdvertising cookies collect information about visits to the site, including content viewed, links followed, and details about browser, device, and IP address.\n\nSession cookies last only for the duration of an online session and expire when a browser closes. Persistent cookies remain on a device after the browser is closed for a specified period \u2014 no longer than 13 months \u2014 so the site can remember preferences between visits.\n\nIf users accept cookies, the Guardian places them on their device as they browse. Some cookies are used for advertising, helping the company understand what pages users read and what they may be interested in viewing, so it can display advertising in the browser.",
+      "category_id": 2,
+      "topic_name": "US Politics",
+      "image_path": "C:\\Users\\andre\\Desktop\\end_auf\\thepress_bot\\static\\uploads\\img_4770ef1867ae.jpg",
+      "source_url": "https://www.theguardian.com/info/cookies",
+      "tags": [],
+      "seo_desc": "Cookie policy reveals how Guardian tracks users, shares data with partners, and targets ads across devices. Learn what it means for you. Read more.",
+      "ai_tool": "chatgpt",
+      "status": "published",
+      "id": "20260228182908595879",
+      "added_at": "2026-02-28T18:29:08.595896",
+      "published_url": "https://thepressusa.ru/guardian-cookie-policy-exposed-how-your-data-gets-used/"
+    },
+    {
+      "title": "US Forces Engage Iranian Missiles in Middle East Air Battles",
+      "body": "BODY: U.S. forces are actively engaged in air defense operations across the Middle East as Iran fires retaliatory missiles following U.S. and Israeli strikes, a U.S. official said.\n\nAmerican air, land, and naval forces are participating in air defense missions throughout the region, including protecting U.S. bases, the official told Business Insider. The official spoke on condition of anonymity to discuss ongoing military developments.\n\nThe operations come as Iran launches missile attacks targeting multiple countries across the region.\n\nMissiles Target Key U.S. Bases\n\nIran\u2019s semi-official Fars News Agency reported that the Islamic Revolutionary Guard Corps fired missiles at U.S. bases in Qatar, Bahrain, Kuwait, and the United Arab Emirates.\n\nAll four nations host major American military installations. Al Udeid Air Base in Qatar is the largest U.S. base in the Middle East. Naval Support Activity Bahrain is home to the U.S. Navy\u2019s 5th Fleet. Kuwait and the UAE also host significant ground and air force facilities.\n\nRegional governments reported intercepting incoming fire. Qatar\u2019s defense ministry said it shot down Iranian missiles in multiple waves. Bahrain\u2019s state news agency said the 5th Fleet was attacked. In the UAE, officials said rocket shrapnel killed at least one person and that air defenses intercepted several incoming munitions.\n\nAt the same time, Israel\u2019s military said it detected multiple waves of missiles launched from Iran and activated its air defense systems to intercept them.\n\nU.S. Issues Warnings as Tensions Escalate\n\nEarlier, U.S. embassies in Qatar, Bahrain, and Jordan warned that missile strikes were imminent. Officials urged American citizens to shelter in place.\n\nThe United States has surged military forces into the region in recent weeks, assembling a substantial presence capable of conducting air defense operations.\n\nMore than a dozen U.S. warships are operating in the Middle East and the Eastern Mediterranean Sea, including two aircraft carriers. Fighter jets and air defense batteries are also operating in the region.\n\nStrikes Follow U.S., Israeli Offensive\n\nThe missile attacks followed U.S. and Israeli strikes inside Iran.\n\nPresident Donald Trump said early Saturday that the United States had begun \u201cmajor combat operations\u201d aimed at degrading Iran\u2019s nuclear and military capabilities. He delivered the announcement in a video statement shortly after the Israeli government said it had carried out a \u201cpreemptive\u201d strike.\n\nU.S. ground, air, and naval forces were involved in the strikes alongside Israeli F-35 stealth fighters and F-15 jets. The United Kingdom, despite maintaining military assets in the region, was not involved in the offensive operations.\n\nThe latest action marks the second time in less than a year that the United States has taken direct military action against Iran. In June 2025, American forces bombed Tehran\u2019s nuclear facilities as part of Operation Midnight Hammer.\n\nThe United States has also provided air defense support to Israel in previous clashes with Iran, including during the June conflict.",
+      "category_id": 3,
+      "topic_name": "World",
+      "image_path": "C:\\Users\\andre\\Desktop\\end_auf\\thepress_bot\\static\\uploads\\img_06d870f4af66.jpg",
+      "source_url": "https://www.businessinsider.com/us-forces-air-defense-battles-fight-with-iran-official-2026-2",
+      "tags": [],
+      "seo_desc": "US forces engage in air defense across the Middle East as Iran fires missiles at American bases after US and Israeli strikes. Get the latest details.",
+      "ai_tool": "chatgpt",
+      "status": "published",
+      "id": "20260228183111900109",
+      "added_at": "2026-02-28T18:31:11.900124",
+      "published_url": "https://thepressusa.ru/us-forces-engage-iranian-missiles-in-middle-east-air-battles/"
+    },
+    {
+      "title": "India Blocks Supabase Access in Developer Platform Crackdown",
+      "body": "BODY: Ultrahuman is betting on a new smart ring to reclaim ground in the United States after a patent fight sidelined much of its business there.\n\nThe Bengaluru-based wearable maker on Friday unveiled the Ring Pro, a redesigned device that delivers up to 15 days of battery life \u2014 compared with four to six days on the Ring Air. The company says the overhaul is key to reviving U.S. sales disrupted by a legal dispute with rival Oura.\n\nThe Ring Pro costs $479 and marks Ultrahuman\u2019s third-generation smart ring. It will open for global preorders outside the U.S., with shipments beginning in March.\n\nU.S. Setback Triggered by Patent Ruling\n\nUltrahuman\u2019s U.S. operations stalled in October 2025 after the U.S. International Trade Commission ruled in Oura\u2019s favor in a patent dispute, blocking Ultrahuman from importing new ring inventory into the country. Retailers continued selling existing stock.\n\nThe impact was significant. The U.S. accounted for about 45% of Ultrahuman\u2019s roughly 700,000 daily active users worldwide, according to co-founder and CEO Mohit Kumar.\n\nIn August 2025, Ultrahuman filed a separate patent infringement case against Oura in the Delhi High Court. That case remains pending.\n\nRedesign Aims to Clear Customs\n\nTo navigate around Oura\u2019s patent, Ultrahuman rebuilt the Ring Pro with a new design. Kumar told TechCrunch that the company has submitted the device to U.S. Customs and Border Protection to confirm it can legally be imported into the American market.\n\nDespite the disruption, Ultrahuman says it operates at an annualized revenue run rate of about $150 million. The company reported $64 million in operating revenue for the fiscal year ended March 2025.\n\nUltrahuman remains profitable after tax. However, Kumar said margins are expected to narrow due to litigation costs, tariffs, and redesign expenses.\n\nNew AI System Targets Real-Time Health Insights\n\nAlongside the Ring Pro, Ultrahuman introduced Jade, a real-time \u201cbiointelligence\u201d system. Jade analyzes user health data across the company\u2019s devices and services to deliver personalized insights and recommendations.\n\nKumar said Jade moves beyond historical summaries toward immediate, actionable guidance.\n\n\u201cMost AI tools today look backward at your data,\u201d he said. \u201cJade is built to react to your health in real time and surface actions users can take.\u201d\n\nJade will be available to all Ultrahuman users, including those with the older Ring Air. The feature does not currently require a subscription.\n\nHardware Upgrades and Charging Boost\n\nThe Ring Pro features a redesigned heart-rate sensing architecture to improve signal quality during sleep. It also includes a new dual-core processor to enhance data accuracy and on-device computing.\n\nThe device can store up to 250 days of health data. It weighs about 5% to 6% more than the Ring Air, which launched in July 2023 at $349.\n\nUltrahuman also introduced a Pro Charger with up to 45 days of battery life to support on-the-go charging and enable faster updates and diagnostics through direct case connectivity. The charger supports Qi wireless charging, the same standard used by most smartphones.\n\nExpanding Platform and Global Growth\n\nWomen make up about 68% of Ultrahuman\u2019s user base, up from roughly 65% a year earlier. Kumar attributed the growth to strong adoption of the company\u2019s women\u2019s health features.\n\nBeyond hardware, Ultrahuman offers subscription-based services across its health platform, including a coaching and recovery program called PowerPlugs, the Blood Vision metabolic panel, Ultrahuman Home, and a continuous glucose monitoring offering.\n\nSubscriptions account for about 16% of company revenue, while Blood Vision represents roughly 5% to 6% of the business, Kumar said.\n\nKey growth markets include the U.K., Canada, Australia, and India, Kumar told TechCrunch. India contributes about 8% to 9% of overall revenue following investments in local customer support.\n\nFast-Growing Smart Ring Market\n\nThe broader smart ring category is expanding rapidly. Global shipments grew nearly 80% year over year in 2025, driven by demand for compact wearables with advanced sleep tracking and longer battery life, according to Counterpoint Research senior analyst Anshika Jain.\n\nOura leads the market with more than two-thirds share, while Ultrahuman holds the second position, Jain said. She added that future leaders will be defined by sensor accuracy, AI-driven insights, and seamless ecosystem integration.\n\nSeparate data from IDC showed global smart ring shipments rose about 30% year over year in the third quarter of 2025 to nearly 1 million units, according to Navkendar Singh, associate vice president at IDC India. Ultrahuman captured roughly 25% of the market during that period, per IDC.\n\nFounded in 2019, Ultrahuman has raised about $55 million to date from investors including Alpha Wave Incubation, Blume Ventures, Steadview Capital, and Nexus Venture Partners. Kumar said the company is building additional production capacity to support demand for the Ring Pro over the coming months.",
+      "category_id": 5,
+      "topic_name": "Tech",
+      "image_path": "C:\\Users\\andre\\Desktop\\end_auf\\thepress_bot\\static\\uploads\\img_a652af64ef8f.jpg",
+      "source_url": "https://techcrunch.com/2026/02/27/india-disrupts-access-to-popular-developer-platform-supabase-with-blocking-order/",
+      "tags": [],
+      "seo_desc": "Ultrahuman Ring Pro launches with 15-day battery as patent fight stalls US sales. Can the redesign revive growth? Read the full story.",
+      "ai_tool": "chatgpt",
+      "status": "published",
+      "id": "20260228184655259915",
+      "added_at": "2026-02-28T18:46:55.260263",
+      "published_url": "https://thepressusa.ru/india-blocks-supabase-access-in-developer-platform-crackdown/"
+    },
+    {
+      "title": "Ultrahuman Launches Redesigned Smart Ring to Reclaim US Market",
+      "body": "BODY: Ultrahuman is launching a redesigned smart ring as it fights to regain access to the U.S. market after a patent loss to rival Oura.\n\nThe Bengaluru-based wearable maker on Friday unveiled the Ring Pro, its third-generation smart ring, with up to 15 days of battery life and a new design aimed at clearing U.S. import barriers. The device costs $479 and will open for global preorders, excluding the United States, with shipments starting in March.\n\nThe move follows a major setback in October 2025, when the U.S. International Trade Commission ruled in Oura\u2019s favor in a patent dispute. The decision blocked Ultrahuman from importing new ring inventory into the country, though retailers could continue selling existing stock.\n\nThe impact was significant. The United States accounts for about 45% of Ultrahuman\u2019s roughly 700,000 daily active users worldwide, according to co-founder and CEO Mohit Kumar.\n\nRedesign to reenter the U.S.\n\nTo work around Oura\u2019s patent, Ultrahuman rebuilt the Ring Pro with a new form factor. Kumar said the company has submitted the updated device to U.S. Customs and Border Protection for clearance to confirm it can legally enter the country.\n\nAt the same time, the legal fight continues overseas. In August 2025, Ultrahuman filed a separate patent infringement case against Oura in the Delhi High Court. That case remains pending.\n\nDespite the disruption, Ultrahuman says its business remains on solid footing. The company is operating at an annualized revenue run rate of about $150 million. It reported $64 million in operating revenue for the financial year that ended in March 2025.\n\nKumar said the startup remains profitable after tax. However, he expects margins to narrow due to litigation costs, tariffs and the expenses tied to the redesign.\n\nNew hardware and AI push\n\nAlongside the Ring Pro, Ultrahuman introduced Jade, a real-time \u201cbiointelligence\u201d system that analyzes health data across its devices and services. The goal is to deliver personalized insights and recommendations as data is generated, rather than after the fact.\n\n\u201cMost AI tools today look backward at your data,\u201d Kumar said. \u201cJade is built to react to your health in real time and surface actions users can take.\u201d\n\nJade will be available to all Ultrahuman users, including those with the older Ring Air, and does not currently require a subscription.\n\nThe Ring Pro itself features a redesigned heart-rate sensing architecture intended to improve signal quality during sleep. It also includes a new dual-core processor to boost data accuracy and on-device computing. The device can store up to 250 days of health data and weighs about 5% to 6% more than the Ring Air, which launched in July 2023 at $349.\n\nUltrahuman also introduced a Pro Charger with up to 45 days of battery life. The charger supports on-the-go charging and enables faster updates and diagnostics through direct case connectivity. It also supports Qi wireless charging, the standard used by most modern smartphones.\n\nExpanding beyond hardware\n\nWomen now account for about 68% of Ultrahuman\u2019s user base, up from roughly 65% a year earlier, Kumar said, reflecting strong adoption of the company\u2019s women\u2019s health features.\n\nBeyond hardware sales, Ultrahuman offers subscription-based services across its broader health platform. These include a coaching and recovery program called PowerPlugs, the Blood Vision metabolic panel, Ultrahuman Home and a continuous glucose monitoring offering.\n\nSubscriptions contribute about 16% of overall revenue. Blood Vision accounts for roughly 5% to 6% of the business, Kumar said.\n\nUltrahuman\u2019s key growth markets include the United Kingdom, Canada, Australia and India, Kumar told TechCrunch. India contributes about 8% to 9% of overall revenue following recent investments in local customer support.\n\nFast-growing smart ring market\n\nThe broader smart ring category continues to expand. Global smart ring shipments grew nearly 80% year over year in 2025, driven by demand for compact wearables with advanced sleep tracking and longer battery life, according to Anshika Jain, a senior analyst at Counterpoint Research.\n\nOura leads the market with more than two-thirds share. Ultrahuman ranks second.\n\nJain said future leaders in the category will be defined by sensor accuracy, AI-driven insights and seamless ecosystem integration.\n\nSeparate data from IDC showed global smart ring shipments rose about 30% year over year in the third quarter of 2025 to nearly 1 million units, driven in part by demand for screenless fitness trackers, according to Navkendar Singh, associate vice president at IDC India. Ultrahuman captured roughly 25% of the market during that period, per IDC.\n\nFounded in 2019, Ultrahuman has raised about $55 million to date. Its investors include Alpha Wave Incubation, Blume Ventures, Steadview Capital and Nexus Venture Partners.\n\nKumar said the company is building additional production capacity to meet expected demand for the Ring Pro in the coming months.",
+      "category_id": 5,
+      "topic_name": "Tech",
+      "image_path": "C:\\Users\\andre\\Desktop\\end_auf\\thepress_bot\\static\\uploads\\img_8aad14b9455b.jpg",
+      "source_url": "https://techcrunch.com/2026/02/27/ultrahuman-unveils-new-smart-ring-as-it-awaits-u-s-clearance-after-oura-dispute/",
+      "tags": [],
+      "seo_desc": "Ultrahuman unveils redesigned Ring Pro to regain U.S. market after Oura patent dispute. New AI features aim to boost growth. Read more.",
+      "ai_tool": "chatgpt",
+      "status": "published",
+      "id": "20260228190154389031",
+      "added_at": "2026-02-28T19:01:54.389086",
+      "published_url": "https://thepressusa.ru/ultrahuman-launches-redesigned-smart-ring-to-reclaim-us-market/"
+    },
+    {
+      "title": "Iran Missile Claim Not Backed by US Intelligence Sources",
+      "body": "BODY: President Donald Trump says Iran is building missiles that could soon strike the United States. U.S. intelligence officials say there is no evidence to support that claim.\n\nIn a video posted after Saturday\u2019s U.S. military strikes on Iran, Trump warned that Tehran has been developing missiles that \u201ccould soon reach the American homeland.\u201d He also made the argument during his State of the Union address Tuesday night.\n\nHowever, multiple sources told CNN that current U.S. intelligence does not show Iran is pursuing an intercontinental ballistic missile, or ICBM, program aimed at the United States.\n\nIntelligence Assessment Shows Longer Timeline\n\nAn unclassified 2025 assessment from the Defense Intelligence Agency said Iran could develop a \u201cmilitarily-viable\u201d ICBM by 2035 \u201cshould Tehran decide to pursue the capability.\u201d\n\nBut according to two sources familiar with the intelligence, there is no indication Iran is actively building such a missile now. Three sources added that recent assessments of Iran\u2019s long-range missile ambitions have not changed.\n\nThat distinction matters. While Iran possesses short-range ballistic missiles capable of threatening U.S. bases and personnel in the region, intelligence officials say there is no current evidence of a near-term capability to hit the U.S. mainland.\n\nWhite House and Diplomatic Response\n\nWhite House spokesperson Anna Kelly responded to CNN\u2019s reporting by saying, \u201cPresident Trump is absolutely right to highlight the grave concern posed by Iran, a country that chants \u2018death to America,\u2019 possessing intercontinental ballistic missiles.\u201d\n\nMeanwhile, the issue of Iranian missile development did not come up in a recent briefing with Secretary of State Marco Rubio, CIA Director John Ratcliffe and congressional leaders known as the \u201cGang of Eight,\u201d according to sources familiar with the meeting.\n\nIran\u2019s foreign minister, Abbas Araghchi, denied that Tehran is developing long-range missiles. In an interview with India Today TV, he said Iran has deliberately limited the range of its missiles to 2,000 kilometers and described the program as defensive.\n\nRubio: \u201cHeaded in the Pathway\u201d\n\nPressed on Trump\u2019s claim that Iran could \u201csoon\u201d field missiles capable of reaching the United States, Rubio said he would not speculate \u201cas to how far away they are,\u201d but said Iran is \u201ccertainly\u201d trying to achieve intercontinental ballistic missiles.\n\n\u201cYou\u2019ve seen them increasing the range of the missiles they have now, and clearly they are headed in the pathway to one day being able to develop weapons that could reach the continental US,\u201d Rubio told reporters at a press conference in St. Kitts Wednesday.\n\nRubio also criticized Tehran for refusing to discuss its ballistic missile program in recent negotiations with Washington. He called it \u201ca big problem.\u201d So far, those talks have focused only on nuclear issues.\n\nWhen asked about the DIA assessment, Rubio said, \u201cI won\u2019t comment on assessments or anything that the Intelligence Community says. Suffice it to say that it\u2019s a threat. We can see that it\u2019s possible.\u201d\n\nHe added that beyond the nuclear program, Iran possesses conventional weapons that are \u201csolely designed to attack America and attack Americans, if they so choose to do so,\u201d and said those issues must be addressed.\n\nNuclear Tensions Resurface\n\nOn Iran\u2019s nuclear program, Rubio acknowledged that Tehran is \u201cnot enriching right now,\u201d but said \u201cthey\u2019re trying to get to the point where they ultimately can.\u201d\n\nSpecial Envoy Steve Witkoff, one of the two main U.S. negotiators, said in an interview released last Saturday that Iran was \u201cprobably a week away from having industrial-grade bombmaking material.\u201d That statement followed repeated claims by the administration that U.S. strikes last year had \u201cobliterated\u201d Iran\u2019s nuclear program.\n\nAccording to one source, intelligence shows Iran is actively trying to rebuild its enrichment capability. That includes installing additional centrifuges, bringing back online centrifuges that survived last year\u2019s military strikes, and rebuilding facilities \u2014 many of which were damaged or destroyed \u2014 needed to weaponize enriched uranium.\n\nStill, sources and experts say restoring that capability would take far longer than a week. One source added that the rebuilding effort is happening in locations unlikely to be impacted by military strikes.",
+      "category_id": 2,
+      "topic_name": "US Politics",
+      "image_path": "C:\\Users\\andre\\Desktop\\end_auf\\thepress_bot\\static\\uploads\\img_a80fe0292132.jpg",
+      "source_url": "https://edition.cnn.com/2026/02/27/politics/iran-missiles-trump-intelligence-nuclear",
+      "tags": [],
+      "seo_desc": "Iran missile claim faces pushback as US intel finds no active ICBM program targeting America. See what officials say now. Read the full story.",
+      "ai_tool": "chatgpt",
+      "status": "published",
+      "id": "20260228190955823867",
+      "added_at": "2026-02-28T19:09:55.824151",
+      "published_url": "https://thepressusa.ru/iran-missile-claim-not-backed-by-us-intelligence-sources/"
+    },
+    {
+      "title": "Iran Smoke Rises as Trump Signals Regime Change",
+      "body": "BODY:\nThe United States has launched what President Donald Trump called \u201cmajor combat operations\u201d in Iran, marking a sharp escalation in tensions across the Middle East.\n\nTrump confirmed the military action after Israeli Defence Minister Israel Katz announced that Israel had carried out a \u201cpre-emptive\u201d attack on Iran. The back-to-back statements signaled mounting pressure on Tehran.\n\nA BBC correspondent in the region reported seeing a projectile shot down in the skies above east Jerusalem, underscoring how quickly the situation risks spreading beyond Iran\u2019s borders.\n\nEscalation After Israeli Attack\n\nTrump\u2019s announcement came shortly after Israel disclosed its own operation. Katz described Israel\u2019s move as pre-emptive, though he did not provide further details in the initial statement.\n\nThe U.S. president said American forces were engaged in major combat operations. The BBC\u2019s Jon Donnison reported seeing a projectile intercepted over east Jerusalem as Trump looks for \u201cregime change\u201d in Iran.\n\nThe developments mark one of the most direct military confrontations involving the United States and Iran in recent years.\n\nSigns of Regional Fallout\n\nAt the same time, events on the ground pointed to potential regional repercussions. A projectile was shot down over east Jerusalem, according to BBC reporting from the area.\n\nThat interception suggests military activity is not confined to Iranian territory and raises concerns about broader regional involvement.\n\nSo far, officials have not released additional operational details, including targets or casualty figures.\n\nBroader Context\n\nThe confirmation of U.S. combat operations follows Israel\u2019s pre-emptive attack and comes amid heightened tensions surrounding Iran.\n\nIn recent days, the Trump administration had threatened \u201cvery strong options,\u201d including military action, in response to events in Iran.\n\nWhat Comes Next\n\nIt remains unclear how Tehran will respond to the U.S. and Israeli actions. Any retaliation could further destabilize the region.\n\nThe situation continues to evolve rapidly, with international leaders closely monitoring developments.\n\nFor now, the United States has confirmed it is engaged in major combat operations in Iran, a move that significantly reshapes the geopolitical landscape.",
+      "category_id": 3,
+      "topic_name": "World",
+      "image_path": "C:\\Users\\andre\\Desktop\\end_auf\\thepress_bot\\static\\uploads\\img_c6d6031f373a.jpg",
+      "source_url": "https://www.bbc.com/news/videos/clyx9eprwreo",
+      "tags": [],
+      "seo_desc": "US President Donald Trump confirms major combat operations in Iran after Israeli strike. Projectiles intercepted as tensions spike. Read more.",
+      "ai_tool": "chatgpt",
+      "status": "published",
+      "id": "20260228191150336585",
+      "added_at": "2026-02-28T19:11:50.336643",
+      "published_url": "https://thepressusa.ru/iran-smoke-rises-as-trump-signals-regime-change/"
+    },
+    {
+      "title": "Breaking: U.S., Israel Strike Iran; Tehran Retaliates",
+      "body": "BODY: The United States and Israel launched sweeping strikes on Iran Saturday, igniting a fast-moving conflict that threatens to pull the Middle East into wider war.\n\nPresident Donald Trump announced the start of \u201cmajor combat operations,\u201d saying the U.S. would decimate Tehran\u2019s military and push for change in its government. Israeli Prime Minister Benjamin Netanyahu said the joint assault would continue \u201cas long as needed.\u201d\n\nExplosions rocked Tehran and other cities. In response, Iran vowed \u201ccrushing\u201d retaliation and targeted U.S. military bases in the Persian Gulf. An Israeli official said the strikes focused on senior Iranian leaders.\n\nAt the same time, Washington had amassed a large strike force in the region after nuclear talks with Iran failed to produce a breakthrough.\n\nIranian leadership reported alive\n\nReports quickly surfaced that Iran\u2019s top leaders had been targeted. Iran\u2019s Foreign Minister Abbas Araghchi told NBC News that Supreme Leader Ali Khamenei and President Masoud Pezeshkian are alive.\n\n\u201cAs far as I know, yes they are alive \u2026 All high-ranking officials are alive,\u201d Araghchi said.\n\nSatellite images captured Saturday showed destroyed and damaged buildings at Khamenei\u2019s compound in central Tehran. Verified visuals showed plumes of smoke rising near the complex, which houses other government offices.\n\nAn Israeli official briefed on the planning said the initial wave aimed to kill as many senior military and political leaders as possible, with Khamenei at the top of the list. Analysts did not yet know whether he had been struck, the official said.\n\nU.S. forces mobilized; no injuries reported\n\nIn the hours after the strikes, no U.S. service members were injured in Iran\u2019s initial retaliation, a U.S. official said. The official cautioned that operations remain ongoing and the threat is active.\n\nSecretary of State Marco Rubio briefed congressional leaders ahead of the assault. According to two U.S. officials, Rubio contacted members of the bipartisan \u201cGang of Eight.\u201d A White House official said he reached seven of the eight lawmakers; one was unreachable.\n\nThe administration had built up forces over several weeks. The deployment included an aircraft carrier, accompanying warships and dozens of aircraft. Current and former U.S. officials previously said the buildup signaled readiness for an extended campaign that could risk American combat fatalities.\n\nAirspace closures spread quickly. Iran, Israel, Iraq, the United Arab Emirates, Jordan and Qatar shut down flights Saturday after the initial strikes and Iran\u2019s response.\n\nFlight tracking data showed largely empty skies over much of the region. Dubai-based Emirates suspended operations to and from its hub, saying it was \u201cactively monitoring the situation.\u201d The airline apologized and said it was assisting customers with rebooking and refunds.\n\nDiplomatic efforts had been underway days earlier. A third round of indirect talks between the U.S. and Iran took place Thursday in Geneva. The Trump administration demanded the dismantling of Iran\u2019s nuclear program. Tehran sought an end to U.S. sanctions. Iranian negotiators and Omani mediators said progress was made and talks would resume next week. The Trump administration has not commented on the Geneva meetings.\n\nHouse Speaker Mike Johnson (R-La.) wrote on X that \u201cIran is facing the severe consequences of its evil actions.\u201d He said the Gang of Eight \u201cwas briefed in detail earlier this week that military action may become necessary to protect American troops and American citizens in Iran.\u201d Johnson added that he received updates from Secretary of State Marco Rubio and would remain in close contact with the president and the Department of War as the operation proceeds.\n\nSince returning to office, Trump has ordered strikes in seven countries. In recent months, U.S. forces struck Islamic State targets in Nigeria on Christmas Day and carried out multiple operations in Syria since December. A Special Operations raid in Venezuela early Jan. 3 captured Venezuelan President Nicol\u00e1s Maduro and killed an estimated 75 people. Trump has also previously ordered strikes in Iran, Iraq, Somalia and Yemen.",
+      "category_id": 4,
+      "topic_name": "Economy",
+      "image_path": "C:\\Users\\andre\\Desktop\\end_auf\\thepress_bot\\static\\uploads\\img_23e2a0d1287b.jpg",
+      "source_url": "https://www.washingtonpost.com/world/2026/02/28/israel-strikes-iran-live-updates/",
+      "tags": [],
+      "seo_desc": "U.S. and Israel strike Iran in joint attack as Tehran retaliates, leaders targeted, flights halted and global tensions surge. Read the full story.",
+      "ai_tool": "chatgpt",
+      "status": "published",
+      "id": "20260228192407558574",
+      "added_at": "2026-02-28T19:24:07.558617",
+      "published_url": "https://thepressusa.ru/breaking-u-s-israel-strike-iran-tehran-retaliates/"
+    },
+    {
+      "title": "Xbox Names Asha Sharma New Boss After Spencer Retirement",
+      "body": "BODY: Xbox has a new leader \u2014 and it\u2019s not the name many expected.\n\nAfter Phil Spencer retired as Xbox boss and Microsoft Gaming CEO, many assumed Xbox president Sarah Bond would take over. Instead, Bond exited the company following Spencer\u2019s departure. Microsoft appointed Asha Sharma, a relatively low-profile executive, to lead the gaming division.\n\nThe move shifts control of one of the industry\u2019s biggest brands to a leader best known for building large-scale technology platforms, not running a gaming business.\n\nMicrosoft Bets on Platform Experience\n\nMicrosoft CEO Satya Nadella highlighted Sharma\u2019s background in a statement announcing the change.\n\n\u201cOver the last two years at Microsoft, and previously as Chief Operating Officer at Instacart and a Vice President at Meta, Asha has helped build and scale services that reach billions of people and support thriving consumer and developer ecosystems,\u201d Nadella said. He added that she brings experience in growing platforms, aligning business models to long-term value, and operating at global scale \u2014 skills he said are critical as Microsoft\u2019s gaming business enters its next phase.\n\nSharma joined Microsoft two years ago as President of the CoreAI Product group. In that role, she oversaw the teams and technologies that power AI across Microsoft and its enterprise customers.\n\nLeading Microsoft\u2019s AI Engine\n\nMicrosoft defined her CoreAI position ahead of a Microsoft Ignite keynote last year. In that role, she oversees the teams and technologies that power AI across Microsoft and its enterprise customers \u2014 spanning critical infrastructure, foundation models, and end-to-end toolchains for building, managing and deploying AI and agentic applications.\n\nHer portfolio includes Azure AI Foundry, Azure OpenAI Service, Azure Machine Learning, Responsible AI, AI Search, customizable APIs and Azure AI Services. She also leads Applied Engineering, Computational Engineering and Growth for Microsoft\u2019s Core AI division.\n\nThat background placed Sharma at the center of Microsoft\u2019s artificial intelligence strategy before her move into gaming leadership.\n\nA Career Across Big Tech\n\nBefore returning to Microsoft, Sharma served as Chief Operating Officer at Instacart from 2021 to 2024. There, she worked on product, design, data science, research, marketing, operations, customer support and new businesses at the grocery delivery and pickup service.\n\nEarlier, she spent four years at Meta from 2017 to 2021 in several leadership roles, including Head of Product across Messenger and Instagram Direct.\n\nHer experience also extends to Porch Group, where she helped launch the insurance company and led engineering, sales and operations from 2013 to 2017. She previously worked at Microsoft in marketing from 2011 to 2013.\n\nSharma has won various awards and serves on multiple company boards.\n\nNow, she takes control of Xbox during what has been described as controversial times for the brand. Microsoft\u2019s choice signals a focus on platform growth, AI integration and long-term ecosystem strategy as its gaming business moves into a new chapter.",
+      "category_id": 5,
+      "topic_name": "Tech",
+      "image_path": "C:\\Users\\andre\\Desktop\\end_auf\\thepress_bot\\static\\uploads\\img_0bb82c4ffbae.jpg",
+      "source_url": "https://www.purexbox.com/features/who-is-asha-sharma-a-look-back-at-the-career-of-the-new-xbox-boss",
+      "tags": [],
+      "seo_desc": "Asha Sharma steps in as new Xbox boss after Phil Spencer retires. Her AI and Big Tech background signals change. Read the full story.",
+      "ai_tool": "chatgpt",
+      "status": "published",
+      "id": "20260228192614729745",
+      "added_at": "2026-02-28T19:26:14.729775",
+      "published_url": "https://thepressusa.ru/xbox-names-asha-sharma-new-boss-after-spencer-retirement/"
+    },
+    {
+      "title": "Trump Ramps Up Midterm Push After State of the Union",
+      "body": "BODY: President Trump used his first public appearance after the State of the Union to sharpen his attacks on Democrats and preview his midterm strategy.\n\nSpeaking Friday in Corpus Christi, Texas, at what aides billed as an energy policy event, Trump focused less on energy and more on a moment from Tuesday night\u2019s address. He described what he called a political \u201ctrap\u201d for Democrats during the speech.\n\nTrump said he invited Democrats to stand and pledge that their duty was to \u201cAmerican citizens\u201d and \u201cnot illegal aliens.\u201d He then pointed to their refusal to rise as proof, he argued, that they were out of step with voters.\n\nHe returned to that moment repeatedly.\n\nReplaying the State of the Union Clash\n\nDuring the hourlong speech in Texas, Trump used the phrase \u201cstand up\u201d 11 times. He also repeatedly referred to Democrats as \u201ccrazy,\u201d echoing language from his State of the Union address.\n\n\u201cDid you see these people on my right, the way they just sat there?\u201d Trump said. \u201cTo have unity, you need sane people on the other side.\u201d\n\nThe remarks signaled that Trump plans to keep spotlighting the episode as he campaigns ahead of the November midterm elections.\n\nTraditionally, presidents spend the days after a State of the Union promoting their legislative agenda. In Texas, Trump instead made clear that he would be driving home his depiction of Democrats as out-of-step and unpatriotic.\n\nMidterms Take Center Stage\n\nIn Texas, Trump emphasized the coming midterms and portrayed Democrats as unpatriotic and disconnected from the priorities of \u201cAmerican citizens.\u201d\n\nAt the same time, he baselessly accused Democrats of election fraud. The claim comes as Republicans face an uphill battle to keep control of Congress in November.\n\nTrump has also warned that he will be impeached a third time if Democrats regain control of the House.\n\nThe Texas speech underscored how Trump is blending official events with campaign-style messaging as the midterms approach. By revisiting the State of the Union standoff, he signaled that partisan confrontation will remain central to his strategy.",
+      "category_id": 2,
+      "topic_name": "US Politics",
+      "image_path": "C:\\Users\\andre\\Desktop\\end_auf\\thepress_bot\\static\\uploads\\img_c0e9c529761d.jpg",
+      "source_url": "https://www.nytimes.com/2026/02/27/us/politics/trump-midterms-state-of-the-union.html",
+      "tags": [],
+      "seo_desc": "President Trump revisits State of the Union clash, targets Democrats in Texas speech, and sets tone for midterms. See what he said.",
+      "ai_tool": "chatgpt",
+      "status": "published",
+      "id": "20260228193835719040",
+      "added_at": "2026-02-28T19:38:35.719315",
+      "published_url": "https://thepressusa.ru/trump-ramps-up-midterm-push-after-state-of-the-union/"
+    },
+    {
+      "title": "Breaking: Iran Retaliates After U.S.-Israel Strikes, Region Erupts",
+      "body": "BODY: Explosions rocked the Middle East on Saturday after the United States and Israel launched a joint military operation in Iran, triggering swift retaliation across the Gulf.\n\nIran fired missiles at Israeli territory and at U.S. military sites in several Gulf nations, regional officials said. Air defense systems activated across multiple countries as sirens blared and flights halted.\n\nBahrain, Kuwait, Qatar, Jordan and the United Arab Emirates confirmed they intercepted Iranian missiles. Each country hosts U.S. military facilities.\n\nIran Retaliates Across the Gulf\n\nThe Israel Defense Forces said the U.S. and Israel carried out a \u201cbroad & joint operation\u201d inside Iran. Soon after, Israel reported an additional barrage of missiles launched from Iranian territory.\n\nIn a post on X, the Israeli military said its Aerial Defense Array was identifying and intercepting incoming threats. Israeli officials said air raid sirens sounded throughout Saturday as missiles targeted the country.\n\nA projectile exploded over the waters near Haifa on February 28, 2026, as exchanges intensified.\n\nMeanwhile, Gulf nations reported direct threats to their territory. Bahrain\u2019s state news agency said the services center affiliated with the U.S. Fifth Fleet was subjected to a missile attack.\n\nUAE, Qatar Condemn Attacks\n\nThe United Arab Emirates said Iranian ballistic missiles targeted the country but that its air defenses intercepted several of them.\n\nThe UAE Ministry of Defense called the attack \u201cblatant\u201d and said it was dealt with \u201cwith high efficiency,\u201d adding that a number of missiles were successfully intercepted. CNBC reporters in Abu Dhabi and Dubai confirmed hearing multiple loud explosions.\n\nQatar\u2019s Ministry of Defense condemned the strike on its territory, calling it a \u201cflagrant violation\u201d of sovereignty, a direct infringement on its security and territorial integrity, and an unacceptable escalation that threatens regional stability.\n\nSaudi Arabia, which was not targeted, denounced Iran\u2019s actions and condemned what it described as a flagrant violation of the sovereignty of the UAE, Bahrain, Qatar, Kuwait and Jordan. The kingdom said it was ready to place all its capabilities at their disposal in support of any measures they may undertake.\n\nAirspace Closures Disrupt Global Travel\n\nAs tensions escalated, countries moved quickly to secure their skies.\n\nThe UAE temporarily closed its airspace as an exceptional precautionary measure. Flights diverted around Dubai, one of the world\u2019s busiest aviation hubs.\n\nEmirates said regional airspace closures disrupted several flights. Air Arabia canceled flights to Iran, Iraq and other destinations on February 28, warning that delays and rerouting could follow.\n\nQatar Airways suspended flights to and from Doha due to the closure of Qatari airspace.\n\nEuropean carriers also adjusted operations. Lufthansa suspended flights to and from Tel Aviv, Beirut and Oman until March 7, according to Reuters. KLM canceled flights from Amsterdam to Tel Aviv.\n\nU.S. and Regional Response\n\nU.S. embassies across the region instructed staff and American citizens to shelter in place until further notice.\n\nPresident Donald Trump said on Truth Social that U.S. forces had begun major combat operations in Iran. He said the objective was to defend the American people by eliminating imminent threats from the Iranian regime.\n\nThe developments mark one of the most significant escalations between Iran, Israel and the United States in recent years, with direct military exchanges now impacting multiple Gulf states and international air travel.",
+      "category_id": 3,
+      "topic_name": "World",
+      "image_path": "C:\\Users\\andre\\Desktop\\end_auf\\thepress_bot\\static\\uploads\\img_9a88cd5edc8d.jpg",
+      "source_url": "https://www.cnbc.com/2026/02/28/explosions-heard-across-middle-east-as-iran-retaliates-to-us-strikes.html",
+      "tags": [],
+      "seo_desc": "Iran retaliates after U.S.-Israel strikes, intercepting missiles across Gulf states as explosions rock cities and flights halt. Get the latest updates now.",
+      "ai_tool": "chatgpt",
+      "status": "published",
+      "id": "20260228194059363198",
+      "added_at": "2026-02-28T19:40:59.363235",
+      "published_url": "https://thepressusa.ru/breaking-iran-retaliates-after-u-s-israel-strikes-region-erupts/"
+    }
+  ],
+  "analytics": {
+    "daily_stats": {
+      "2026-02-28": 11,
+      "2026-03-01": 30,
+      "2026-03-06": 3
+    },
+    "topic_performance": {
+      "TECHNOLOGY": 2,
+      "US Politics": 15,
+      "Tech": 12,
+      "World": 8,
+      "Economy": 7
+    },
+    "ai_usage": {
+      "chatgpt": 42,
+      "gemini": 2
+    }
+  }
+}
