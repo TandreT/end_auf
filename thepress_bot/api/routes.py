@@ -66,8 +66,15 @@ def handle_settings():
             db.set_setting("run_interval_minutes", data["bot"].get("run_interval_minutes"))
             db.set_setting("auto_publish", data["bot"].get("auto_publish"))
         if "topics" in data:
-            # Simple topic sync for now
-            pass
+            # Sync user provided topics into DB
+            for topic in data["topics"]:
+                if topic.get("name") and topic.get("wp_category_id"):
+                    db.add_topic({
+                        "name": topic.get("name"),
+                        "wp_category_id": topic.get("wp_category_id"),
+                        "google_topic": topic.get("google_topic", ""),
+                        "rss_url": topic.get("rss_url", "")
+                    })
         return jsonify({"status": "success"})
     
     # Return structure expected by UI

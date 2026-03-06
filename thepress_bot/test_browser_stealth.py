@@ -31,12 +31,11 @@ async def test_stealth():
     async with async_playwright() as pw:
         context = await pw.chromium.launch_persistent_context(
             temp_dir,
-            headless=False,
+            headless=True,
             args=[
                 "--disable-blink-features=AutomationControlled",
                 "--no-sandbox",
-                "--disable-infobars",
-                "--excludeSwitches", "enable-automation",
+                "--disable-infobars"
             ],
             ignore_default_args=["--enable-automation"]
         )
