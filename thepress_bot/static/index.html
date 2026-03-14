@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThepressBot Enterprise Console</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="toast-container" class="toast-container"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <div class="logo-inner">
+                    <i class="fa-solid fa-robot"></i>
+                    <h2>ThepressBot</h2>
+                </div>
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon" id="theme-icon"></i>
+                </button>
+            </div>
+
+            <div class="instance-switcher">                <label>Active Workspace</label>
+                <div class="select-wrapper">
+                    <select id="instance-selector">
+                        <option value="">Default Instance</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down select-arrow"></i>
+                </div>
+                <button id="create-instance-btn" class="btn btn-outline btn-sm" style="width: 100%; margin-top: 10px;">
+                    <i class="fa-solid fa-plus"></i> New Workspace
+                </button>
+                <button id="sidebar-delete-workspace-btn" class="btn btn-danger btn-sm" style="width: 100%; margin-top: 8px; display: none; background-color: rgba(211, 47, 47, 0.1); color: var(--md-sys-color-error); border: 1px solid var(--md-sys-color-error);">
+                    <i class="fa-solid fa-trash"></i> Delete Workspace
+                </button>
+                <button id="open-browser-btn" class="btn btn-brand btn-sm" style="width: 100%; margin-top: 8px;">
+                    <i class="fa-solid fa-browser"></i> Open Session Browser
+                </button>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="active" data-tab="dashboard"><i class="fa-solid fa-layer-group"></i> Dashboard</li>
+                <li data-tab="queue"><i class="fa-solid fa-list-check"></i> Review Queue</li>
+                <li data-tab="history"><i class="fa-solid fa-clock-rotate-left"></i> History</li>
+                <li data-tab="prompts"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Prompts</li>
+                <li data-tab="settings"><i class="fa-solid fa-sliders"></i> Configuration</li>
+                <li data-tab="topics"><i class="fa-solid fa-rss"></i> Data Sources</li>
+                <li data-tab="logs"><i class="fa-solid fa-terminal"></i> Terminal Logs</li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <span>Enterprise Edition</span>
+                <span>v3.1.0</span>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="bot-status-indicator">
+                    <span class="pulse-dot stopped" id="status-dot"></span>
+                    <span id="status-text">Orchestrator Offline</span>
+                </div>
+                <div class="header-actions">
+                    <button id="toggle-bot-btn" class="btn btn-primary btn-sm">Start Orchestrator</button>
+                </div>
+            </header>
+
+            <div class="views-container">
+                <!-- Dashboard -->
+                <section id="dashboard" class="view active">
+                    <h1 class="page-title">Workspace Overview</h1>
+                    <p class="subtitle">High-level metrics and controls for <strong id="queue-instance-name">Default</strong></p>
+
+                    <div class="dashboard-grid">
+                        <div class="card orchestrator-card">
+                            <div>
+                                <h3 style="margin-bottom: 4px; color: #fff;">Master Orchestrator</h3>
+                                <p style="color: var(--text-secondary); font-size: 0.85rem;">Currently processing all active workspaces sequentially.</p>
+                                <div id="activity-monitor" style="margin-top: 10px; padding: 8px; background: rgba(0,0,0,0.2); border-radius: 4px; font-size: 0.8rem; border: 1px solid var(--border-subtle); display: none;">
+                                    <i class="fa-solid fa-spinner fa-spin"></i> Processing: <span id="active-instances-list" style="color: var(--brand-blue); font-weight: 600;">None</span>
+                                </div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
+                                <button id="toggle-bot-btn-main" class="btn btn-primary">Start System</button>
+                                <button id="manual-run-btn" class="btn btn-outline btn-sm">Run Cycle Now</button>
+                            </div>
+                        </div>
+
+                        <!-- Pipeline Stats ... -->
+
+                        <div class="stat-card">
+                            <h4>AWAITING AI (SCRAPED)</h4>
+                            <span class="value" id="stat-scraped">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>AWAITING MEDIA (REWRITTEN)</h4>
+                            <span class="value" id="stat-rewritten">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>READY TO PUBLISH</h4>
+                            <span class="value" id="stat-ready">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>FAILED / BLOCKED</h4>
+                            <span class="value" id="stat-failed" style="color: var(--status-danger);">0</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Queue -->
+                <section id="queue" class="view">
+                    <!-- ... -->
+                </section>
+
+                <!-- History -->
+                <section id="history" class="view">
+                    <h1 class="page-title">Scraping History</h1>
+                    <p class="subtitle">List of already processed source URLs to prevent duplicates.</p>
+                    
+                    <div class="card">
+                        <div class="action-bar" style="margin-bottom: 20px;">
+                            <button id="clear-history-btn" class="btn btn-danger btn-sm">Clear History (Allow Re-scrape)</button>
+                        </div>
+                        <div class="history-table-wrapper">
+                            <table class="history-table" style="width:100%; border-collapse: collapse; font-size: 0.85rem;">
+                                <thead>
+                                    <tr style="text-align: left; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary);">
+                                        <th style="padding: 12px;">Title</th>
+                                        <th style="padding: 12px;">Scraped Date</th>
+                                        <th style="padding: 12px; text-align: right;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-list"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AI Prompts -->
+                <section id="prompts" class="view">
+                    <h1 class="page-title">AI Prompt Engineering</h1>
+                    <p class="subtitle">Contextual prompts for the rewriting engine.</p>
+                    
+                    <div class="card" style="max-width: 800px;">
+                        <div style="background: var(--brand-blue-bg); padding: 12px; border-radius: 6px; border-left: 3px solid var(--brand-blue); margin-bottom: 24px; font-size: 0.85rem;">
+                            <strong>Strict Output Policy:</strong> Instruct the AI to respond exclusively with <code>&lt;title&gt;</code>, <code>&lt;body&gt;</code>, and <code>&lt;seo&gt;</code> tags.
+                        </div>
+
+                        <div class="form-group">
+                            <label>Article Body Translation & Rewrite</label>
+                            <p class="form-hint">Variables: <code>{original_body}</code></p>
+                            <textarea id="prompt_article" rows="8"></textarea>
+                        </div>
+                        <hr class="divider">
+                        <div class="form-group">
+                            <label>Headline Generation</label>
+                            <p class="form-hint">Variables: <code>{original_title}</code></p>
+                            <textarea id="prompt_title" rows="4"></textarea>
+                        </div>
+                        <hr class="divider">
+                        <div class="form-group">
+                            <label>SEO Meta Description</label>
+                            <textarea id="prompt_seo" rows="3"></textarea>
+                        </div>
+                        <hr class="divider">
+                        <div class="form-group">
+                            <label>Fact Checking & Verification</label>
+                            <p class="form-hint">Variables: <code>{original_body}</code>, <code>{rewritten_body}</code></p>
+                            <textarea id="prompt_fact_check" rows="4"></textarea>
+                        </div>
+                        <hr class="divider">
+                        <div class="form-group">
+                            <label>Media Generation (FLUX/DALL-E Prompt)</label>
+                            <textarea id="prompt_flux" rows="3"></textarea>
+                        </div>
+
+                        <button id="save-prompts-btn" class="btn btn-brand" style="width:100%; margin-top: 10px;">Save Prompts</button>
+                    </div>
+                </section>
+
+                <!-- Settings -->
+                <section id="settings" class="view">
+                    <h1 class="page-title">Workspace Configuration</h1>
+                    <p class="subtitle">Editing settings for <strong id="settings-instance-name">Default</strong></p>
+                    
+                    <div class="card" style="max-width: 800px;">
+                        <form id="settings-form">
+                            <h3 style="margin-bottom: 16px; font-size: 1rem; color: #fff;">Localization & Sourcing</h3>
+                            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label>Language (hl)</label>
+                                    <input type="text" id="scraper_lang" placeholder="en-US">
+                                </div>
+                                <div class="form-group">
+                                    <label>Region (gl)</label>
+                                    <input type="text" id="scraper_region" placeholder="US">
+                                </div>
+                                <div class="form-group">
+                                    <label>CEID</label>
+                                    <input type="text" id="scraper_ceid" placeholder="US:en">
+                                </div>
+                            </div>
+                            
+                            <hr class="divider">
+                            <h3 style="margin-bottom: 16px; font-size: 1rem; color: #fff;">Proxy & Security (Optional)</h3>
+                            <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label>Proxy Server</label>
+                                    <input type="text" id="proxy_server" placeholder="http://ip:port">
+                                </div>
+                                <div class="form-group">
+                                    <label>Username</label>
+                                    <input type="text" id="proxy_username">
+                                </div>
+                                <div class="form-group">
+                                    <label>Password</label>
+                                    <input type="password" id="proxy_password">
+                                </div>
+                            </div>
+                            
+                            <hr class="divider">
+                            <h3 style="margin-bottom: 16px; font-size: 1rem; color: #fff;">WordPress Integration</h3>
+                            <div class="form-group">
+                                <label>Website URL</label>
+                                <input type="url" id="wp_url" placeholder="https://example.com">
+                            </div>
+                            <div style="display:grid; grid-template-columns: 1fr 1fr auto; gap: 16px; align-items: end;">
+                                <div class="form-group" style="margin:0;">
+                                    <label>Admin Username</label>
+                                    <input type="text" id="wp_username">
+                                </div>
+                                <div class="form-group" style="margin:0;">
+                                    <label>App Password</label>
+                                    <input type="password" id="wp_app_password" placeholder="xxxx xxxx xxxx xxxx">
+                                </div>
+                                <button type="button" id="test-wp-btn" class="btn btn-outline" style="height: 48px;">Verify REST API</button>
+                            </div>
+
+                            <hr class="divider">
+                            <h3 style="margin-bottom: 16px; font-size: 1rem; color: #fff;">Engine & Automation</h3>
+                            <div class="form-group">
+                                <label>Primary AI Engine</label>
+                                <div style="display: flex; gap: 8px;">
+                                    <div class="select-wrapper" style="flex: 1;">
+                                        <select id="ai_tool">
+                                            <option value="chatgpt">ChatGPT (g4f + UI Fallback)</option>
+                                            <option value="gemini">Gemini (g4f + UI Fallback)</option>
+                                        </select>
+                                        <i class="fa-solid fa-chevron-down select-arrow"></i>
+                                    </div>
+                                    <button type="button" id="test-ai-btn" class="btn btn-outline" style="height: 48px;"><i class="fa-solid fa-vial"></i> Test AI</button>
+                                </div>
+                            </div>
+
+                            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+                                <div class="form-group">
+                                    <label>Publish Interval (Hours)</label>
+                                    <input type="number" id="run_interval_hours" min="0" max="23">
+                                </div>
+                                <div class="form-group">
+                                    <label>Publish Interval (Minutes)</label>
+                                    <input type="number" id="run_interval_minutes" min="0" max="59">
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="display:flex; justify-content:space-between; align-items:center; background: var(--bg-app); padding: 12px; border-radius: 6px; border: 1px solid var(--border-subtle);">
+                                <div>
+                                    <label style="margin-bottom: 2px; color: #fff;">Auto-Publish to WP</label>
+                                    <span style="font-size: 0.75rem; color: var(--text-tertiary);">Automatically publish when article reaches Ready state.</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="auto_publish">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <hr class="divider">
+                            <h3 style="margin-bottom: 16px; font-size: 1rem; color: #fff;">Advanced Pipeline Tuning</h3>
+                            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+                                <div class="form-group">
+                                    <label>Similarity Threshold</label>
+                                    <input type="number" id="similarity_threshold" step="0.1" min="0" max="1" placeholder="0.7">
+                                    <p class="form-hint">Higher = stricter duplicate check.</p>
+                                </div>
+                                <div class="form-group">
+                                    <label>Min Article Length</label>
+                                    <input type="number" id="min_article_len" placeholder="500">
+                                    <p class="form-hint">Minimum characters required.</p>
+                                </div>
+                                <div class="form-group">
+                                    <label>Image Crop %</label>
+                                    <input type="number" id="image_crop_pct" placeholder="5">
+                                    <p class="form-hint">Removes logos from edges.</p>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-brand" style="width:100%; margin-top: 24px;">Save Configuration</button>
+                        </form>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div class="card" style="max-width: 800px; border-color: var(--md-sys-color-error); margin-top: 40px;">
+                        <h3 style="margin-bottom: 8px; font-size: 1rem; color: var(--md-sys-color-error);">Danger Zone</h3>
+                        <p style="font-size: 0.85rem; color: var(--md-sys-color-on-surface-variant); margin-bottom: 24px;">
+                            Deleting a workspace will permanently remove all its settings, articles, images, and logs. This action cannot be undone.
+                        </p>
+                        <button id="delete-workspace-btn" class="btn btn-danger" style="width: 100%;">Delete Current Workspace</button>
+                    </div>
+                </section>
+
+                <!-- Topics -->
+                <section id="topics" class="view">
+                    <h1 class="page-title">Data Sources</h1>
+                    <p class="subtitle">Manage RSS feeds and News categories mapped to WordPress.</p>
+                    
+                    <div class="card">
+                        <div id="topics-list" class="topics-list"></div>
+                        <div style="margin-top: 20px; display: flex; gap: 12px;">
+                            <button id="add-topic-btn" class="btn btn-outline">Add Data Source</button>
+                            <button id="save-topics-btn" class="btn btn-brand">Save Sources</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Logs -->
+                <section id="logs" class="view">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h1 class="page-title">System Terminal</h1>
+                        <div class="select-wrapper" style="width: 200px;">
+                            <select id="log-source-selector">
+                                <option value="instance">Workspace Logs</option>
+                                <option value="system">Global System Logs</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+                    <div class="terminal-wrapper">
+                        <div class="terminal-header">
+                            <span id="terminal-source-label">bot.log</span>
+                        </div>
+                        <div id="log-output" class="terminal-body custom-scroll"></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" style="display:none; position:fixed; z-index:999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.8); backdrop-filter:blur(4px);">
+        <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); margin:5% auto; width:80%; max-width:800px; padding:24px; border-radius:8px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+                <h2 style="font-size:1.2rem;">Edit Content</h2>
+                <button onclick="document.getElementById('edit-modal').style.display='none'" style="background:none; border:none; color:var(--text-secondary); cursor:pointer; font-size:1.2rem;">&times;</button>
+            </div>
+            <input type="hidden" id="edit-article-id">
+            <div class="form-group"><label>Title</label><input type="text" id="edit-title"></div>
+            <div class="form-group"><label>HTML Body</label><textarea id="edit-body" rows="12"></textarea></div>
+            <div class="form-group"><label>SEO Description</label><input type="text" id="edit-seo"></div>
+            <div style="display:flex; gap:12px; justify-content:flex-end;">
+                <button class="btn btn-outline" onclick="document.getElementById('edit-modal').style.display='none'">Cancel</button>
+                <button class="btn btn-brand" onclick="saveEdit()">Save Draft</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Instance Modal -->
+    <div id="create-instance-modal" style="display:none; position:fixed; z-index:999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.8); backdrop-filter:blur(4px);">
+        <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); margin:10% auto; width:400px; padding:24px; border-radius:8px;">
+            <h2 style="font-size:1.2rem; margin-bottom:20px;">New Workspace</h2>
+            <div class="form-group">
+                <label>Identifier (e.g. site_fr_tech)</label>
+                <input type="text" id="new-instance-name" placeholder="my_new_site">
+            </div>
+            <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:24px;">
+                <button class="btn btn-outline" onclick="document.getElementById('create-instance-modal').style.display='none'">Cancel</button>
+                <button class="btn btn-brand" id="confirm-create-instance-btn">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
